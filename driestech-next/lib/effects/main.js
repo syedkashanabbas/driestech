@@ -205,21 +205,15 @@ function scrollAnimations() {
     if (img) gsap.to(img, { scale: 1, ease: 'none', scrollTrigger: { trigger: item, start: 'top bottom', end: 'top top', scrub: true } });
     const role = $('.stack__role', item);
     if (role) gsap.from(role, { yPercent: 60, opacity: 0, duration: 0.9, ease: 'expo.out', scrollTrigger: { trigger: item, start: 'top 55%' } });
-    // sink the previous card a little as the next covers it
-    const next = item.nextElementSibling;
-    if (next?.classList.contains('stack__item')) {
-      gsap.to(item.children, { yPercent: -6, opacity: 0.35, ease: 'none', scrollTrigger: { trigger: next, start: 'top bottom', end: 'top top', scrub: true } });
-    }
   });
 
   // "meet the rest" reveal panel
   $$('.rest').forEach((rest) => {
     const panel = $('.reveal__panel', rest);
     const title = $('.reveal__title', rest);
-    gsap.timeline({ scrollTrigger: { trigger: rest, start: 'top bottom', end: 'top top', scrub: true } })
+    gsap.timeline({ scrollTrigger: { trigger: rest, start: 'top bottom', end: 'top 20%', scrub: true } })
       .fromTo(panel, { clipPath: 'polygon(18% 22%, 82% 16%, 86% 80%, 14% 86%)' }, { clipPath: 'polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)', ease: 'none' })
       .fromTo(title, { scale: 0.72, rotate: -3 }, { scale: 1, rotate: 0, ease: 'none' }, 0);
-    gsap.fromTo(title, { opacity: 1 }, { opacity: 0.16, scrollTrigger: { trigger: $('.roster', rest), start: 'top 80%', end: 'top 30%', scrub: true } });
     $$('.roster__row', rest).forEach((row, i) => {
       gsap.from(row, { opacity: 0, y: 20, duration: 0.7, ease: 'expo.out', delay: (i % 6) * 0.03, scrollTrigger: { trigger: row, start: 'top 95%' } });
     });
