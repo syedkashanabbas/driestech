@@ -1,0 +1,36 @@
+{
+  "name": "driestech-next",
+  "private": true,
+  "version": "2.0.0",
+  "scripts": {
+    "dev": "next dev",
+    "images": "node scripts/images.mjs",
+    "build": "next build",
+    "start": "serve out -l 3000",
+    "check": "node scripts/check.mjs"
+  },
+  "dependencies": {
+    "gray-matter": "^4.0.3",
+    "gsap": "^3.12.5",
+    "lenis": "^1.1.18",
+    "marked": "^15.0.0",
+    "next": "^15.1.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/react": "^19.0.0",
+    "serve": "^14.2.8",
+    "sharp": "^0.33.5",
+    "typescript": "^5.7.0"
+  },
+  "browserslist": [
+    "chrome >= 79",
+    "edge >= 79",
+    "firefox >= 78",
+    "safari >= 13.1",
+    "ios_saf >= 13.4",
+    "samsung >= 12"
+  ]
+}

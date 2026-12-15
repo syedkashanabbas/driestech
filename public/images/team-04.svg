@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 540" preserveAspectRatio="xMidYMid slice">
+<defs>
+<radialGradient id="bg" cx="67.56108703909493%" cy="35%" r="80%"><stop offset="0" stop-color="#2f5d4a"/><stop offset="1" stop-color="#14302a"/></radialGradient>
+<linearGradient id="sk" x1="0" x2="1"><stop offset="0" stop-color="#d4a582"/><stop offset="1" stop-color="#d4a582" stop-opacity=".72"/></linearGradient>
+<linearGradient id="sh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#111"/><stop offset="1" stop-color="#000"/></linearGradient>
+<filter id="g"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .35 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+</defs>
+<rect width="600" height="540" fill="url(#bg)"/>
+<g transform="rotate(1.9732243632773052 275.1569187036515 260)">
+<path d="M180.1569187036515 210 q0 -130 95 -130 q95 0 95 130 l12 190 h-214z" fill="#1a120d"/>
+<path d="M85.15691870365151 560 q10 -170 190 -175 q180 5 190 175z" fill="url(#sh)"/>
+<rect x="241.1569187036515" y="300" width="68" height="70" rx="20" fill="url(#sk)"/>
+<ellipse cx="275.1569187036515" cy="235" rx="78" ry="96" fill="url(#sk)"/>
+<path d="M193.1569187036515 220 q-4 -105 82 -108 q90 2 84 110 q-30 -60 -84 -58 q-50 0 -82 56z" fill="#1a120d"/>
+</g>
+<rect width="600" height="540" filter="url(#g)"/>
+</svg>

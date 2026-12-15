@@ -1,0 +1,312 @@
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import Lenis from 'lenis';
+import { initFx } from './fx.js';
+
+gsap.registerPlugin(ScrollTrigger);
+
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const isTouch = matchMedia('(hover: none)').matches;
+const root = document.documentElement;
+
+/* ---------------- smooth scroll ---------------- */
+let lenis = null;
+if (!reduced) {
+  lenis = new Lenis({ duration: 1.15, easing: (t) => 1 - Math.pow(1 - t, 3.2), smoothWheel: true });
+  lenis.on('scroll', ScrollTrigger.update);
+  gsap.ticker.add((t) => lenis.raf(t * 1000));
+  gsap.ticker.lagSmoothing(0);
+}
+
+/* ---------------- zigzag line fields ---------------- */
+// Many thin vertical chevron lines with a travelling "fold" — drawn on canvas.
+const fields = [];
+function initZigzag(canvas) {
+  const ctx = canvas.getContext('2d');
+  const color = canvas.dataset.color || 'rgba(201,244,91,.3)';
+  const f = { canvas, ctx, color, w: 0, h: 0, visible: false, mx: 0.5, phase: Math.random() * 10 };
+  const resize = () => {
+    const r = canvas.getBoundingClientRect();
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    f.w = r.width; f.h = r.height;
+    canvas.width = Math.max(1, r.width * dpr);
+    canvas.height = Math.max(1, r.height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    draw(f, 0);
+  };
+  new ResizeObserver(resize).observe(canvas);
+  new IntersectionObserver(([e]) => (f.visible = e.isIntersecting)).observe(canvas);
+  canvas.parentElement.addEventListener('pointermove', (e) => {
+    const r = canvas.getBoundingClientRect();
+    f.mx = (e.clientX - r.left) / r.width;
+  });
+  fields.push(f);
+  resize();
+}
+function draw(f, t) {
+  const { ctx, w, h } = f;
+  if (!w || !h) return;
+  ctx.clearRect(0, 0, w, h);
+  ctx.strokeStyle = f.color;
+  ctx.lineWidth = 1;
+  const gap = w < 500 ? 11 : 14;
+  const seg = Math.max(70, h / 5.5);
+  const center = w * (0.35 + 0.3 * Math.sin(t * 0.00025 + f.phase)) * 0.6 + w * f.mx * 0.4;
+  const spread = w * 0.22;
+  for (let x0 = -gap * 6; x0 < w + gap * 2; x0 += gap) {
+    const d = (x0 - center) / spread;
+    const bulge = Math.exp(-d * d);
+    const amp = 12 + bulge * 34 + Math.sin(x0 * 0.02 + t * 0.0006) * 3;
+    const shift = Math.sin(t * 0.0004 + x0 * 0.004) * seg * 0.15;
+    ctx.beginPath();
+    for (let k = -1, y = -seg + shift; y < h + seg; k++, y += seg / 2) {
+      const x = x0 + (k % 2 ? amp : 0) + bulge * 10;
+      k === -1 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+  }
+}
+$$('[data-zigzag]').forEach(initZigzag);
+if (!reduced) {
+  gsap.ticker.add(() => {
+    const t = performance.now();
+    for (const f of fields) if (f.visible) draw(f, t);
+  });
+}
+
+/* ---------------- rail: progress + clock ---------------- */
+const progress = $('.rail__progress');
+const setProgress = () => {
+  const max = document.documentElement.scrollHeight - innerHeight;
+  progress?.style.setProperty('--p', max > 0 ? (scrollY / max).toFixed(4) : 0);
+};
+addEventListener('scroll', setProgress, { passive: true });
+setProgress();
+
+const clock = $('[data-clock]');
+const tick = () => {
+  if (!clock) return;
+  const t = new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'Asia/Karachi' }).format(new Date());
+  clock.textContent = `${t} PKT`;
+};
+tick();
+setInterval(tick, 15000);
+$$('[data-year]').forEach((el) => (el.textContent = new Date().getFullYear()));
+
+/* ---------------- menu ---------------- */
+const menu = $('#site-menu');
+const toggle = $('.rail__toggle');
+let menuOpen = false;
+let menuTl;
+if (menu) {
+  menu.hidden = false;
+  menuTl = gsap.timeline({ paused: true })
+    .set(menu, { visibility: 'visible' })
+    .fromTo(menu, { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: 0.75, ease: 'expo.inOut' })
+    .from($('.menu__media img', menu), { scale: 1.25, duration: 1.1, ease: 'expo.out' }, 0.35)
+    .from($$('.menu__links a', menu), { yPercent: 110, duration: 0.8, stagger: 0.05, ease: 'expo.out' }, 0.4)
+    .from($$('.menu__social li, .menu__caption', menu), { opacity: 0, y: 10, duration: 0.5, stagger: 0.04 }, 0.6);
+}
+function setMenu(open) {
+  menuOpen = open;
+  root.classList.toggle('menu-open', open);
+  toggle.setAttribute('aria-expanded', open);
+  toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  if (open) { menuTl.timeScale(1).play(); lenis?.stop(); $('.menu__links a', menu)?.focus({ preventScroll: true }); }
+  else { menuTl.timeScale(1.6).reverse(); lenis?.start(); }
+}
+toggle?.addEventListener('click', () => setMenu(!menuOpen));
+addEventListener('keydown', (e) => e.key === 'Escape' && menuOpen && setMenu(false));
+
+/* ---------------- loader + page transitions ---------------- */
+const loader = $('.loader');
+const firstVisit = !sessionStorage.getItem('dt-visited');
+sessionStorage.setItem('dt-visited', '1');
+
+function intro() {
+  const tl = gsap.timeline({ onComplete: () => loader && (loader.style.display = 'none') });
+  if (!loader || reduced) { loader && (loader.style.display = 'none'); return tl.add(heroIn()); }
+  const spans = $$('.loader__logo span', loader);
+  if (firstVisit) {
+    // "glitch" assembly of the wordmark
+    tl.from(spans, { yPercent: 100, opacity: 0, duration: 0.6, stagger: 0.08, ease: 'expo.out' });
+    for (let i = 0; i < 6; i++) {
+      tl.to(spans, {
+        x: () => gsap.utils.random(-14, 14),
+        skewX: () => gsap.utils.random(-18, 18),
+        clipPath: () => { const a = gsap.utils.random(0, 60); return `polygon(0 ${a}%, 100% ${a + 8}%, 100% 100%, 0 ${100 - a / 3}%)`; },
+        duration: 0.06, ease: 'none',
+      });
+    }
+    tl.to(spans, { x: 0, skewX: 0, clipPath: 'polygon(0 0, 100% 0, 100% 100%, 0 100%)', duration: 0.12 })
+      .to({}, { duration: 0.35 });
+  } else {
+    tl.set(spans, { opacity: 0 });
+  }
+  tl.to(loader, { yPercent: -100, rotate: -2.5, transformOrigin: '0% 100%', duration: 1, ease: 'expo.inOut' })
+    .add(heroIn(), '-=0.55');
+  return tl;
+}
+
+function heroIn() {
+  const tl = gsap.timeline();
+  const lines = $$('.hero .line-mask > span');
+  if (lines.length) tl.from(lines, { yPercent: 105, duration: 1.1, stagger: 0.07, ease: 'expo.out' });
+  const extra = $$('.hero [data-hero-fade]');
+  if (extra.length) tl.from(extra, { opacity: 0, y: 24, duration: 1, stagger: 0.08, ease: 'expo.out' }, 0.25);
+  const arrow = $('.hero__arrow');
+  if (arrow) tl.from(arrow, { yPercent: -60, opacity: 0, duration: 1, ease: 'expo.out' }, 0.4);
+  return tl;
+}
+
+// Wipe out on internal navigation.
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('a');
+  if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || a.target === '_blank') return;
+  const url = new URL(a.href, location.href);
+  if (url.origin !== location.origin || (url.pathname === location.pathname && url.hash) || a.hasAttribute('download')) return;
+  if (url.pathname === location.pathname && !url.hash) { e.preventDefault(); menuOpen && setMenu(false); lenis ? lenis.scrollTo(0) : scrollTo(0, 0); return; }
+  if (reduced || !loader) return;
+  e.preventDefault();
+  loader.style.display = 'grid';
+  gsap.set($$('.loader__logo span', loader), { opacity: 0 });
+  gsap.fromTo(loader, { yPercent: 100, rotate: 2.5, transformOrigin: '100% 0%' }, {
+    yPercent: 0, rotate: 0, duration: 0.75, ease: 'expo.inOut',
+    onComplete: () => (location.href = url.href),
+  });
+});
+addEventListener('pageshow', (e) => { if (e.persisted && loader) loader.style.display = 'none'; });
+
+/* ---------------- scroll animations ---------------- */
+function scrollAnimations() {
+  // line-mask headings outside the hero
+  $$('.line-mask').forEach((m) => {
+    if (m.closest('.hero') || m.closest('.menu')) return;
+    gsap.from(m.firstElementChild, { yPercent: 105, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: m, start: 'top 90%' } });
+  });
+
+  // generic fades
+  const io = new IntersectionObserver((entries) => entries.forEach((en) => {
+    if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); }
+  }), { rootMargin: '0px 0px -8% 0px' });
+  $$('[data-reveal]').forEach((el) => io.observe(el));
+
+  // sticky stack: image settle + count
+  $$('.stack__item').forEach((item) => {
+    const img = $('.stack__media img', item);
+    if (img) gsap.to(img, { scale: 1, ease: 'none', scrollTrigger: { trigger: item, start: 'top bottom', end: 'top top', scrub: true } });
+    const role = $('.stack__role', item);
+    if (role) gsap.from(role, { yPercent: 60, opacity: 0, duration: 0.9, ease: 'expo.out', scrollTrigger: { trigger: item, start: 'top 55%' } });
+    // sink the previous card a little as the next covers it
+    const next = item.nextElementSibling;
+    if (next?.classList.contains('stack__item')) {
+      gsap.to(item.children, { yPercent: -6, opacity: 0.35, ease: 'none', scrollTrigger: { trigger: next, start: 'top bottom', end: 'top top', scrub: true } });
+    }
+  });
+
+  // "meet the rest" reveal panel
+  $$('.rest').forEach((rest) => {
+    const panel = $('.reveal__panel', rest);
+    const title = $('.reveal__title', rest);
+    gsap.timeline({ scrollTrigger: { trigger: rest, start: 'top bottom', end: 'top top', scrub: true } })
+      .fromTo(panel, { clipPath: 'polygon(18% 22%, 82% 16%, 86% 80%, 14% 86%)' }, { clipPath: 'polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)', ease: 'none' })
+      .fromTo(title, { scale: 0.72, rotate: -3 }, { scale: 1, rotate: 0, ease: 'none' }, 0);
+    gsap.fromTo(title, { opacity: 1 }, { opacity: 0.16, scrollTrigger: { trigger: $('.roster', rest), start: 'top 80%', end: 'top 30%', scrub: true } });
+    $$('.roster__row', rest).forEach((row, i) => {
+      gsap.from(row, { opacity: 0, y: 20, duration: 0.7, ease: 'expo.out', delay: (i % 6) * 0.03, scrollTrigger: { trigger: row, start: 'top 95%' } });
+    });
+  });
+
+  // CTA bands rise
+  $$('.cta__band').forEach((b) => {
+    gsap.from($$('.cta__word, .cta__arrow', b), { yPercent: 40, opacity: 0, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: b, start: 'top 88%' } });
+  });
+
+  // footer logo
+  const fl = $('.footer__logo');
+  if (fl) gsap.from(fl.children, { yPercent: 40, opacity: 0, duration: 1.2, stagger: 0.1, ease: 'expo.out', scrollTrigger: { trigger: fl, start: 'top 85%' } });
+
+  // parallax media
+  $$('[data-parallax]').forEach((el) => {
+    gsap.fromTo(el, { yPercent: -8 }, { yPercent: 8, ease: 'none', scrollTrigger: { trigger: el.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } });
+  });
+
+  // counters
+  $$('[data-count]').forEach((el) => {
+    const end = +el.dataset.count;
+    const o = { v: 0 };
+    gsap.to(o, { v: end, duration: 1.8, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 85%' }, onUpdate: () => (el.textContent = Math.round(o.v) + (el.dataset.suffix || '')) });
+  });
+}
+
+/* ---------------- roster hover image ---------------- */
+function rosterHover() {
+  if (isTouch) return;
+  const rows = $$('[data-img]');
+  if (!rows.length) return;
+  const box = document.createElement('div');
+  box.className = 'hover-media';
+  box.setAttribute('aria-hidden', 'true');
+  box.innerHTML = '<img alt="">';
+  document.body.append(box);
+  const img = box.firstChild;
+  const xTo = gsap.quickTo(box, 'x', { duration: 0.6, ease: 'expo.out' });
+  const yTo = gsap.quickTo(box, 'y', { duration: 0.6, ease: 'expo.out' });
+  addEventListener('pointermove', (e) => { xTo(e.clientX); yTo(e.clientY); });
+  rows.forEach((row) => {
+    row.addEventListener('pointerenter', () => {
+      img.src = row.dataset.img;
+      gsap.to(box, { opacity: 1, scale: 1, rotate: gsap.utils.random(-6, 6), duration: 0.5, ease: 'expo.out' });
+    });
+    row.addEventListener('pointerleave', () => gsap.to(box, { opacity: 0, scale: 0.85, duration: 0.35 }));
+  });
+}
+
+/* ---------------- accordion ---------------- */
+$$('.acc__btn').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const item = btn.closest('.acc__item');
+    const open = !item.classList.contains('is-open');
+    item.classList.toggle('is-open', open);
+    btn.setAttribute('aria-expanded', open);
+    setTimeout(() => ScrollTrigger.refresh(), 650);
+  });
+});
+
+/* ---------------- contact form (Netlify Forms) ---------------- */
+$$('form[data-netlify]').forEach((form) => {
+  const status = $('.form-status', form);
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    status.textContent = 'Sending…';
+    try {
+      const res = await fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams(new FormData(form)).toString(),
+      });
+      if (!res.ok) throw new Error(res.status);
+      form.reset();
+      status.textContent = 'Thank you — we will get back to you within one working day.';
+    } catch {
+      status.textContent = 'Could not send right now. Please email driestech@gmail.com instead.';
+    }
+  });
+});
+
+/* ---------------- boot ---------------- */
+const start = () => {
+  scrollAnimations();
+  rosterHover();
+  initFx();
+  intro();
+  // open a section from the hash (e.g. /contact#careers)
+  if (location.hash) {
+    const t = document.getElementById(location.hash.slice(1));
+    if (t) setTimeout(() => (lenis ? lenis.scrollTo(t, { offset: 0, immediate: true }) : t.scrollIntoView()), 50);
+  }
+};
+Promise.race([document.fonts?.ready || Promise.resolve(), new Promise((r) => setTimeout(r, 2200))]).then(start);
+addEventListener('load', () => ScrollTrigger.refresh());

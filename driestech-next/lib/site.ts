@@ -1,0 +1,37 @@
+// Global site settings. Change the domain here (or with NEXT_PUBLIC_SITE_URL) when you move to a custom domain.
+export const SITE = {
+  url: (process.env.NEXT_PUBLIC_SITE_URL || 'https://driestech.netlify.app').replace(/\/$/, ''),
+  name: 'DriesTech',
+  legalName: 'DriesTech',
+  tagline: 'Software house in Karachi',
+  description:
+    'DriesTech is a software house in Karachi building custom software, CRM systems, websites, mobile apps, e-commerce, AI automation, DevOps and IoT for SMEs and B2B teams.',
+  email: 'driestech@gmail.com',
+  phone: '+92 335 2049834',
+  phoneHref: '+923352049834',
+  whatsapp: 'https://wa.me/923352049834',
+  city: 'Karachi',
+  region: 'Sindh',
+  country: 'PK',
+  founded: '2025',
+  founder: 'Syed Kashan Abbas Naqvi',
+  social: {
+    linkedin: 'https://pk.linkedin.com/company/driestech',
+    instagram: 'https://www.instagram.com/driestech',
+  },
+  gscVerification: process.env.NEXT_PUBLIC_GSC_VERIFICATION || '',
+  bingVerification: process.env.NEXT_PUBLIC_BING_VERIFICATION || '',
+  adsenseClient: process.env.NEXT_PUBLIC_ADSENSE_CLIENT || '',
+  gaId: process.env.NEXT_PUBLIC_GA_ID || '',
+};
+
+export const abs = (path = '/') => SITE.url + (path.startsWith('/') ? path : `/${path}`);
+
+export const NAV = [
+  { href: '/work', label: 'Work', key: 'work' },
+  { href: '/services', label: 'Services', key: 'services' },
+  { href: '/about', label: 'About', key: 'about' },
+  { href: '/team', label: 'Team', key: 'team' },
+  { href: '/blog', label: 'Blog', key: 'blog' },
+  { href: '/contact', label: 'Contact', key: 'contact' },
+];
