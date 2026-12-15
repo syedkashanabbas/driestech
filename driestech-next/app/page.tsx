@@ -1,6 +1,6 @@
 import Page from '@/components/Page';
 import { Hero, Stack, Rest, SectionHead, LinkArrow, Img, JsonLd } from '@/components/ui';
-import { SERVICES_STACK, CAPS, WORK, PRINCIPLES, CLIENTS, slugify } from '@/lib/content';
+import { SERVICES_STACK, CAPS, WORK, PRINCIPLES, CLIENTS, slugify, workAlt } from '@/lib/content';
 import { getPosts, fmtDate } from '@/lib/md';
 import { meta, graph } from '@/lib/seo';
 import { abs } from '@/lib/site';
@@ -46,7 +46,7 @@ export default function Home() {
         <div className="work-grid">
           {WORK.slice(0, 4).map((w) => (
             <a className="work-card" href={`/work#${slugify(w.title)}`} data-reveal="" key={w.title}>
-              <div className="work-card__media"><Img name={w.img} alt={`${w.title} website by DriesTech`} /></div>
+              <div className="work-card__media"><Img name={w.img} alt={workAlt(w)} /></div>
               <div className="work-card__meta"><h3 className="work-card__title">{w.title}</h3><span className="work-card__cat">{w.cat}{w.place ? ` · ${w.place}` : ''}</span></div>
               <p>{w.desc}</p>
             </a>

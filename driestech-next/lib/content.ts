@@ -51,7 +51,7 @@ export type Work = { title: string; cat: string; desc: string; img: string; tags
 export const WORK: Work[] = [
   { title: 'Unspoiled Spain', cat: 'Travel booking', place: 'Madrid, Spain', url: 'https://adventuresinunspoiledspain.com/', desc: 'Booking website for small-group food, wine and wellbeing day trips from Madrid — bookable experiences, prices in five currencies, a journal and Google reviews.', img: 'work-adventuresinunspoiledspain', tags: ['WooCommerce', 'Bookings', 'Multi-currency'] },
   { title: 'ABC Bees', cat: 'E-commerce & courses', place: 'Alberta, Canada', url: 'https://abcbees.ca/', desc: 'Online store and learning hub for a Canadian beekeeping school — paid courses, nucs and queens for sale, waitlists, a guide library and a community forum.', img: 'work-abcbees', tags: ['WooCommerce', 'Courses', 'Elementor'] },
-  { title: 'Shkara Global', cat: 'Corporate group', place: 'Dubai, UAE', url: 'https://shkaraglobal.com/', desc: 'Corporate website for a Dubai-based holding group with health, logistics, digital and fintech businesses across the UAE, Iraq, Jordan and India.', img: 'work-shkaraglobal', tags: ['WordPress', 'Elementor', 'Corporate'] },
+  { title: 'Heckto', cat: 'AI creative studio', place: 'Blackburn, UK', url: 'https://heckto.com/', desc: 'Website for a UK AI-only creative studio — AI websites, custom software, AI commercials and brand visuals — with service pages, a work showcase, a blog, English, Italian and German versions, and WhatsApp and call enquiries.', img: 'work-heckto', tags: ['Multilingual', 'Agency', 'Lead gen'] },
   { title: 'Master Copies', cat: 'Luxury retail', place: 'Dubai, UAE', url: 'https://mastercopies.shop/', desc: 'Designer handbag store shipping from Dubai worldwide — shop by brand, AED pricing, WhatsApp ordering and PayPal checkout.', img: 'work-mastercopies', tags: ['WooCommerce', 'PayPal', 'WhatsApp'] },
   { title: 'Zalford', cat: 'Jewellery store', place: 'Pakistan', url: 'https://zalford.com/', desc: 'E-commerce store for an anti-tarnish jewellery brand in Pakistan, with PKR pricing and cash on delivery.', img: 'work-zalford', tags: ['WooCommerce', 'COD', 'Fashion'] },
   { title: 'Madrid Yoga Retreat', cat: 'Wellness directory', place: 'Madrid, Spain', url: 'https://madridyogaretreat.com/', desc: 'English-language directory of yoga and wellbeing in Madrid, with filterable listings, guides and a suggest-a-listing form.', img: 'work-madridyogaretreat', tags: ['WordPress', 'Directory', 'SEO'] },
@@ -60,6 +60,11 @@ export const WORK: Work[] = [
   { title: 'Dhaga Button', cat: 'Trading software', place: 'Pakistan', desc: 'Sales and accounts across outlets, stock and transfers by location — Laravel & Livewire business workflows, live for daily operations.', img: 'work-01', tags: ['Laravel', 'Livewire', 'ERP'] },
   { title: 'SpeedEx Fiber', cat: 'ISP operations', place: 'Pakistan', desc: 'Customer onboarding, billing and field-team tracking for a fibre internet provider, with dashboards for management.', img: 'work-03', tags: ['CRM', 'Billing', 'Dashboards'] },
 ];
+/** descriptive alt text for project screenshots */
+export const workAlt = (w: { title: string; cat: string; place?: string; url?: string }) =>
+  w.url
+    ? `${w.title} homepage — ${w.cat} website built by DriesTech${w.place ? ` for a client in ${w.place}` : ''}`
+    : `${w.title} — ${w.cat} system dashboard built by DriesTech`;
 export const slugify = (t: string) => t.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
 
 export const PRINCIPLES: [string, string][] = [
@@ -70,7 +75,7 @@ export const PRINCIPLES: [string, string][] = [
   ['Zero lock-in', 'No proprietary dependencies or hidden code. The software is entirely yours — maintain, extend or move it any time.'],
 ];
 
-export const CLIENTS = ['ABC Bees', 'Unspoiled Spain', 'Shkara Global', 'Master Copies', 'Zalford', 'Corporate Technologies', 'Adwortise', 'Dhaga Button', 'SpeedEx Fiber', 'fluxxIT', 'Madrid Yoga Retreat', 'JisuLife', 'Wear In Law', 'Fashfolio'];
+export const CLIENTS = ['ABC Bees', 'Unspoiled Spain', 'Heckto', 'Master Copies', 'Zalford', 'Corporate Technologies', 'Adwortise', 'Dhaga Button', 'SpeedEx Fiber', 'fluxxIT', 'Madrid Yoga Retreat', 'JisuLife', 'Wear In Law', 'Fashfolio'];
 
 export const TECH: [string, string, string][] = [
   ['Laravel', 'Backend', 'High-performance backends, clean data models and scalable architecture.'],

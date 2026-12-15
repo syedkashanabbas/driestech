@@ -26,7 +26,7 @@ Website ab technically tayyar hai. Neeche ka kaam asli traffic lata hai: **Googl
 
 ## 2. Reviews: local ranking ka #1 factor
 
-- Har purane client se **Google review** maango. ABC Bees, Unspoiled Spain, Shkara Global, Dhaga Button aur SpeedEx se shuru karo.
+- Har purane client se **Google review** maango. ABC Bees, Unspoiled Spain, Heckto, Dhaga Button aur SpeedEx se shuru karo.
   - Google Business Profile se "Get more reviews" wala link copy karke WhatsApp par bhejo.
 - Target: pehle 3 mahine mein 10–15 asli reviews. Har review ka reply karo.
 - Fake ya khareede hue reviews kabhi nahi. Google profile suspend kar deta hai.
