@@ -341,6 +341,7 @@ function hGallery() {
   if (!track || reduced || !matchMedia('(min-width: 1100px)').matches) return;
   const section = track.closest('section');
   track.classList.add('is-pinned');
+  track.querySelectorAll('img[loading="lazy"]').forEach((img) => { img.loading = 'eager'; });
   const dist = () => Math.max(0, track.scrollWidth - track.clientWidth);
   gsap.to(track, {
     x: () => -dist(),

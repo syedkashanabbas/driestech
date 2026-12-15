@@ -99,7 +99,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
         <section className="section case-devices" aria-label="Desktop and mobile views">
           <div className="case-devices__text">
             <h2 className="case-label">Every screen</h2>
-            <p className="serif case-story__big" data-words="">Built for the phone first — the same store, guide or booking flow works with one thumb.</p>
+            <p className="serif case-story__big" data-words="">{c.mobile}</p>
           </div>
           <figure className="phone" data-reveal="">
             <div className="phone__screen"><Img name={mobile} alt={`${w.title} on a mobile phone — built by DriesTech`} w={780} h={1688} /></div>

@@ -61,55 +61,55 @@ export const WORK: Work[] = [
   { title: 'SpeedEx Fiber', cat: 'ISP operations', place: 'Pakistan', desc: 'Customer onboarding, billing and field-team tracking for a fibre internet provider, with dashboards for management.', img: 'work-03', tags: ['CRM', 'Billing', 'Dashboards'] },
 ];
 /** Case-study copy for /work/[slug]. Only facts visible on the live sites or given by the client — no invented metrics. */
-export type CaseStudy = { brief: string; challenge: string; built: [string, string][]; mobile?: boolean };
+export type CaseStudy = { brief: string; challenge: string; built: [string, string][]; mobile?: string };
 export const CASES: Record<string, CaseStudy> = {
   'unspoiled-spain': {
     brief: 'A Madrid tour company running small-group food, wine and wellbeing day trips needed a site where visitors could pick an experience and book it directly.',
     challenge: 'Guests arrive from many countries, so prices had to make sense in their own currency, and every trip needed its own page that sells the day before the booking form.',
     built: [['Bookable experiences', 'Each day trip is a product with dates, group size and a booking flow.'], ['Five currencies', 'Visitors switch the price display to their own currency.'], ['Journal', 'A blog for travel stories and guides that also brings search traffic.'], ['Google reviews', 'Real guest reviews on the site to build trust before booking.']],
-    mobile: true,
+    mobile: 'Built for the phone first — travellers pick a day trip and book it with one thumb.',
   },
   'abc-bees': {
     brief: 'A Canadian beekeeping school wanted one place to sell courses, bees and equipment and to teach its community all year round.',
     challenge: 'Courses, live nucs and queens and seasonal waitlists all behave differently, and members also needed a library of guides and a forum.',
     built: [['Paid courses', 'Course products with enrolment for in-person and online learning.'], ['Nucs & queens shop', 'Seasonal stock with waitlists when items sell out.'], ['Guide library', 'A searchable set of beekeeping guides for members.'], ['Community forum', 'A space for students to ask questions and share progress.']],
-    mobile: true,
+    mobile: 'Built for the phone first — courses and the shop work just as well on a small screen.',
   },
   heckto: {
     brief: 'A UK studio that works only with AI — websites, custom software, AI commercials and brand visuals — needed a site that feels as ambitious as the work.',
     challenge: 'Four very different services had to sit under one brand, in three languages, with a clear way to start a conversation.',
     built: [['Service pages', 'One page per service: AI websites, AI software, AI commercials and AI visuals.'], ['Three languages', 'English, Italian and German versions of the site.'], ['Work & blog', 'A showcase of projects and a blog for studio news.'], ['Fast enquiries', 'WhatsApp, call and “Let’s talk” buttons on every page.']],
-    mobile: true,
+    mobile: 'Built for the phone first — every service page and the enquiry buttons fit one thumb.',
   },
   'master-copies': {
     brief: 'A Dubai handbag retailer shipping worldwide needed a premium store that lets shoppers browse by brand and order the way they prefer.',
     challenge: 'Many customers like to ask before they buy, so the store had to support both chat ordering and a normal online checkout.',
     built: [['Shop by brand', 'Collections organised by designer for quick browsing.'], ['AED pricing', 'Prices in UAE dirham with worldwide shipping.'], ['WhatsApp ordering', 'One tap to ask about or order a bag over WhatsApp.'], ['PayPal checkout', 'A standard online checkout for international buyers.']],
-    mobile: true,
+    mobile: 'Built for the phone first — shopping by brand and checking out work on any screen.',
   },
   zalford: {
     brief: 'A Pakistani anti-tarnish jewellery brand wanted its own online store instead of selling only through social media.',
     challenge: 'Most shoppers in Pakistan prefer to pay when the parcel arrives, so the checkout had to be built around cash on delivery.',
     built: [['Product catalogue', 'Jewellery collections with clear photos and details.'], ['PKR pricing', 'Prices in Pakistani rupees.'], ['Cash on delivery', 'A checkout built around COD orders.'], ['Mobile-first', 'Designed for shoppers who arrive from Instagram on their phones.']],
-    mobile: true,
+    mobile: 'Built for the phone first — the whole store, from product to checkout, works with one thumb.',
   },
   'madrid-yoga-retreat': {
     brief: 'An English-language guide to yoga and wellbeing in Madrid, helping visitors and expats find studios, classes and retreats.',
     challenge: 'A directory is only useful if it is easy to filter and keeps growing, so listings had to be structured and easy to add.',
     built: [['Filterable listings', 'Studios and retreats that can be narrowed down by what you need.'], ['Guides', 'Articles about yoga and wellbeing in the city.'], ['Suggest a listing', 'A form so studios and readers can add new places.'], ['Search-friendly', 'Built so each listing and guide can be found on Google.']],
-    mobile: true,
+    mobile: 'Built for the phone first — the whole directory stays easy to browse on a small screen.',
   },
   adwortise: {
     brief: 'A digital marketing agency serving the US, UK and Pakistan needed a website that turns visitors into audit requests.',
     challenge: 'The agency sells to many industries in many cities, so the site needed pages that speak to each one without becoming a maze.',
     built: [['Service pages', 'A page for each marketing service.'], ['Industry & location pages', 'Pages aimed at specific industries and cities.'], ['Free-audit form', 'A lead form offering a free marketing audit.'], ['Local SEO', 'Structure built to rank in each target location.']],
-    mobile: true,
+    mobile: 'Built for the phone first — services and the enquiry form read well on any phone.',
   },
   fashfolio: {
     brief: 'An online fashion and beauty journal that needed a clean editorial home for its stories.',
     challenge: 'Editorial sites live on readability and discovery: readers need to find the next story quickly.',
     built: [['Editorial layout', 'A magazine-style design that puts photography first.'], ['Categories', 'Stories grouped by topic.'], ['Search', 'Site search across the archive.'], ['Newsletter', 'Sign-up to keep readers coming back.']],
-    mobile: true,
+    mobile: 'Built for the phone first — stories, categories and search are easy to use on the go.',
   },
   'dhaga-button': {
     brief: 'A trading business with several outlets needed sales, stock and accounts in one system instead of separate registers and spreadsheets.',

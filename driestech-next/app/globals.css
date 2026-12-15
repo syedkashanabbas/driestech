@@ -998,3 +998,7 @@ html.wipe .loader__logo, .loader.is-wiping .loader__logo { display: none; }
 .notfound__kicker { position: relative; z-index: 2; margin-bottom: clamp(16px, 2vw, 32px); }
 .notfound__stage { padding: clamp(24px, 5vw, 90px) 0 clamp(8px, 1.5vw, 24px); }
 .notfound .notfound__code { line-height: 1; }
+/* case study: bigger tap area for the live-site link on touch screens */
+@media (max-width: 1099px) { .case-meta a { display: inline-block; padding: 12px 0; margin: -10px 0; border-bottom: 0; text-decoration: underline; text-underline-offset: 4px; } }
+/* the pinned gallery slides sideways, so its cards don't wait for a scroll-in reveal */
+html.js .work-grid--h.is-pinned [data-reveal] { opacity: 1; transform: none; }
