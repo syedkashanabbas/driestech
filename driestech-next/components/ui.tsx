@@ -59,6 +59,7 @@ export const LinkArrow = ({ href, children, className = '' }: { href: string; ch
 export function Hero({ h1, kicker, lead, note, extra, breadcrumb }: { h1: string[]; kicker?: string; lead: ReactNode; note: ReactNode; extra?: ReactNode; breadcrumb?: { href: string; label: string }[] }) {
   return (
     <section className="hero">
+      <canvas className="hero-field" data-hero-field="" aria-hidden="true" />
       <div className="hero__main">
         {breadcrumb && (
           <nav className="crumbs" aria-label="Breadcrumb" data-hero-fade="">

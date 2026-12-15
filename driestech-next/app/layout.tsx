@@ -47,7 +47,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={`${display.variable} ${sans.variable} ${serif.variable}`} suppressHydrationWarning>
       <head>
         {/* lets CSS hide animated elements only when JS is available; without JS everything is visible */}
-        <script dangerouslySetInnerHTML={{ __html: "var d=document.documentElement;d.classList.add('js');try{if(location.pathname==='/'&&!sessionStorage.getItem('dt-visited'))d.classList.add('intro')}catch(e){}setTimeout(function(){if(!d.classList.contains('fx-ready')){d.classList.remove('js','intro');var l=document.querySelector('.loader');if(l)l.style.display='none'}},3500)" }} />
+        <script dangerouslySetInnerHTML={{ __html: "var d=document.documentElement;d.classList.add('js');try{if(location.pathname==='/'&&!sessionStorage.getItem('dt-visited'))d.classList.add('intro');var w=sessionStorage.getItem('dt-wipe');if(w){d.classList.add('wipe');d.setAttribute('data-wipe',w)}}catch(e){}setTimeout(function(){if(!d.classList.contains('fx-ready')){d.classList.remove('js','intro','wipe');var l=document.querySelector('.loader');if(l)l.style.display='none'}},3500)" }} />
         <link rel="preload" as="image" href="/brand/mark-white.webp" type="image/webp" />
         <JsonLd data={graph({ ...orgLd, hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Software development services', itemListElement: getServices().map((s) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.title, url: abs(`/services/${s.slug}`) } })) } }, websiteLd)} />
       </head>

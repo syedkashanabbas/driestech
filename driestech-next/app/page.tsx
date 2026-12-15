@@ -40,17 +40,24 @@ export default function Home() {
       <Rest title={['What', 'DriesTech', 'can do', 'for you']} rows={CAPS} id="caps-title" />
       <section className="section section--ink" aria-labelledby="work-title">
         <SectionHead title={['Proof', 'of work']} id="work-title">
-          <p className="lead serif text-volt">What is a promise without proof of work?</p>
+          <p className="lead serif text-volt" data-words="">What is a promise without proof of work?</p>
           <LinkArrow href="/work" className="text-volt">All case studies</LinkArrow>
         </SectionHead>
-        <div className="work-grid">
-          {WORK.slice(0, 4).map((w) => (
-            <a className="work-card" href={`/work#${slugify(w.title)}`} data-reveal="" key={w.title}>
+        <div className="hclip">
+        <div className="work-grid work-grid--h" data-hgallery="">
+          {WORK.map((w, i) => (
+            <a className="work-card" href={`/work/${slugify(w.title)}`} data-reveal="" key={w.title}>
+              <span className="work-card__n">{String(i + 1).padStart(2, '0')}</span>
               <div className="work-card__media"><Img name={w.img} alt={workAlt(w)} /></div>
               <div className="work-card__meta"><h3 className="work-card__title">{w.title}</h3><span className="work-card__cat">{w.cat}{w.place ? ` · ${w.place}` : ''}</span></div>
               <p>{w.desc}</p>
             </a>
           ))}
+          <a className="work-card work-card--all" href="/work" data-wipe="Work">
+            <span className="work-card__all-title display">All case studies</span>
+            <span className="work-card__all-arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
         </div>
       </section>
       <section className="section section--volt" aria-labelledby="diff-title">

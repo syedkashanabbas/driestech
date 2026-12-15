@@ -36,6 +36,7 @@ export const abs = (path = '/') => SITE.url + (path.startsWith('/') ? path : `/$
 export const NAV = [
   { href: '/work', label: 'Work', key: 'work' },
   { href: '/services', label: 'Services', key: 'services' },
+  { href: '/process', label: 'Process', key: 'process' },
   { href: '/about', label: 'About', key: 'about' },
   { href: '/team', label: 'Team', key: 'team' },
   { href: '/blog', label: 'Blog', key: 'blog' },

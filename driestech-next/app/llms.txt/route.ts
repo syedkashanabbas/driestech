@@ -1,5 +1,6 @@
 import { getPosts, getServices } from '@/lib/md';
 import { SITE, abs } from '@/lib/site';
+import { WORK, slugify } from '@/lib/content';
 
 export const dynamic = 'force-static';
 
@@ -21,6 +22,9 @@ ${getServices().map((s) => `- [${s.title}](${abs(`/services/${s.slug}`)}): ${s.d
 - [About](${abs('/about')})
 - [Work and case studies](${abs('/work')})
 - [Team](${abs('/team')})
+
+## Case studies
+${WORK.map((w) => `- [${w.title}](${abs(`/work/${slugify(w.title)}`)}): ${w.cat}${w.place ? `, ${w.place}` : ''}. ${w.desc}`).join('\n')}
 
 ## Articles
 ${getPosts().map((p) => `- [${p.title}](${abs(`/blog/${p.slug}`)}): ${p.description}`).join('\n')}

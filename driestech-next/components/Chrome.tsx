@@ -14,6 +14,7 @@ export function Chrome({ page }: { page: string }) {
           <span><img src="/brand/mark-white.webp" alt="" width={240} height={231} /></span>
           <span>DriesTech</span>
         </div>
+        <p className="loader__to" data-loader-to=""></p>
       </div>
 
       <header className="rail rail--left">
@@ -78,7 +79,7 @@ export function Footer() {
           </div>
           <div className="footer__col">
             <p className="footer__label">Explore</p>
-            <ul>{NAV.map((n) => <li key={n.key}><a href={n.href}>{n.label}</a></li>)}</ul>
+            <ul>{NAV.map((n) => <li key={n.key}><a href={n.href}>{n.label}</a></li>)}<li><a href="/lab">Lab</a></li></ul>
           </div>
           <div className="footer__col">
             <p className="footer__label">Services</p>

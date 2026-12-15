@@ -22,13 +22,13 @@ export default function About() {
       />
       <section className="section section--volt" aria-labelledby="story-title">
         <SectionHead title={['Our', 'story']} id="story-title">
-          <p className="lead serif">We started DriesTech because too many businesses were stuck with software they couldn’t change, couldn’t move and didn’t understand.</p>
+          <p className="lead serif" data-words="">We started DriesTech because too many businesses were stuck with software they couldn’t change, couldn’t move and didn’t understand.</p>
           <p className="note">Our answer is transparent engineering: milestone-based delivery, continuous code access, automated tests on the workflows that matter, and documentation you can hand to anyone. Featured at the Young CEO Summit, we keep growing one honest partnership at a time.</p>
         </SectionHead>
       </section>
       <section className="section section--ink" aria-labelledby="fit-title">
         <SectionHead title={['Before we', 'kick off']} id="fit-title">
-          <p className="lead serif text-volt">Is DriesTech the right fit for your project? Before any agreement is signed, three things.</p>
+          <p className="lead serif text-volt" data-words="">Is DriesTech the right fit for your project? Before any agreement is signed, three things.</p>
         </SectionHead>
         <div className="principles principles--3">
           {[

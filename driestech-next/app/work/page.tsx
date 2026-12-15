@@ -24,7 +24,7 @@ export default function WorkPage() {
         label="Case studies"
         items={WORK.map((w) => {
           const [a, ...b] = w.title.split(' ');
-          return { id: slugify(w.title), title: [a, b.join(' ') || undefined], role: w.place ? `${w.cat} · ${w.place}` : w.cat, body: w.desc, tags: w.tags, img: w.img, alt: workAlt(w), href: w.url || '/contact', cta: w.url ? 'Visit live site' : 'Start a similar project' };
+          return { id: slugify(w.title), title: [a, b.join(' ') || undefined], role: w.place ? `${w.cat} · ${w.place}` : w.cat, body: w.desc, tags: w.tags, img: w.img, alt: workAlt(w), href: `/work/${slugify(w.title)}`, cta: 'Read the case study' };
         })}
       />
       <Rest title={['Industries', 'we have', 'built for']} rows={INDUSTRIES} id="ind-title" />

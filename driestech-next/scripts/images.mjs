@@ -17,7 +17,7 @@ let n = 0;
 for (const f of readdirSync(src)) {
   const { name, ext } = parse(f);
   if (!['.svg', '.jpg', '.jpeg', '.png', '.webp'].includes(ext.toLowerCase())) continue;
-  const width = sizes[name.split('-')[0]] || 1200;
+  const width = name.endsWith('-mobile') ? 780 : sizes[name.split('-')[0]] || 1200; // phone screenshots stay phone-sized
   const input = readFileSync(join(src, f));
   await save(sharp(input, { density: 144 }).resize({ width, withoutEnlargement: false }).webp({ quality: 78, effort: 5 }), join(out, `${name}.webp`));
   // small variant for mobile / thumbnails

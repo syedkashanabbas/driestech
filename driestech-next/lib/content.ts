@@ -56,10 +56,73 @@ export const WORK: Work[] = [
   { title: 'Zalford', cat: 'Jewellery store', place: 'Pakistan', url: 'https://zalford.com/', desc: 'E-commerce store for an anti-tarnish jewellery brand in Pakistan, with PKR pricing and cash on delivery.', img: 'work-zalford', tags: ['WooCommerce', 'COD', 'Fashion'] },
   { title: 'Madrid Yoga Retreat', cat: 'Wellness directory', place: 'Madrid, Spain', url: 'https://madridyogaretreat.com/', desc: 'English-language directory of yoga and wellbeing in Madrid, with filterable listings, guides and a suggest-a-listing form.', img: 'work-madridyogaretreat', tags: ['WordPress', 'Directory', 'SEO'] },
   { title: 'Adwortise', cat: 'Agency website', place: 'Karachi & London', url: 'https://adwortise.com/', desc: 'Lead-generation website for a digital marketing agency serving the US, UK and Pakistan — service, industry and location pages plus a free-audit form.', img: 'work-adwortise', tags: ['WordPress', 'Lead gen', 'Local SEO'] },
-  { title: 'Fashfolio', cat: 'Fashion magazine', place: 'Online', url: 'http://fashfolio.com/', desc: 'Editorial fashion and beauty journal with categories, search and a newsletter.', img: 'work-fashfolio', tags: ['WordPress', 'Editorial', 'Blog'] },
+  { title: 'Fashfolio', cat: 'Fashion magazine', place: 'Online', url: 'https://fashfolio.com/', desc: 'Editorial fashion and beauty journal with categories, search and a newsletter.', img: 'work-fashfolio', tags: ['WordPress', 'Editorial', 'Blog'] },
   { title: 'Dhaga Button', cat: 'Trading software', place: 'Pakistan', desc: 'Sales and accounts across outlets, stock and transfers by location — Laravel & Livewire business workflows, live for daily operations.', img: 'work-01', tags: ['Laravel', 'Livewire', 'ERP'] },
   { title: 'SpeedEx Fiber', cat: 'ISP operations', place: 'Pakistan', desc: 'Customer onboarding, billing and field-team tracking for a fibre internet provider, with dashboards for management.', img: 'work-03', tags: ['CRM', 'Billing', 'Dashboards'] },
 ];
+/** Case-study copy for /work/[slug]. Only facts visible on the live sites or given by the client — no invented metrics. */
+export type CaseStudy = { brief: string; challenge: string; built: [string, string][]; mobile?: boolean };
+export const CASES: Record<string, CaseStudy> = {
+  'unspoiled-spain': {
+    brief: 'A Madrid tour company running small-group food, wine and wellbeing day trips needed a site where visitors could pick an experience and book it directly.',
+    challenge: 'Guests arrive from many countries, so prices had to make sense in their own currency, and every trip needed its own page that sells the day before the booking form.',
+    built: [['Bookable experiences', 'Each day trip is a product with dates, group size and a booking flow.'], ['Five currencies', 'Visitors switch the price display to their own currency.'], ['Journal', 'A blog for travel stories and guides that also brings search traffic.'], ['Google reviews', 'Real guest reviews on the site to build trust before booking.']],
+    mobile: true,
+  },
+  'abc-bees': {
+    brief: 'A Canadian beekeeping school wanted one place to sell courses, bees and equipment and to teach its community all year round.',
+    challenge: 'Courses, live nucs and queens and seasonal waitlists all behave differently, and members also needed a library of guides and a forum.',
+    built: [['Paid courses', 'Course products with enrolment for in-person and online learning.'], ['Nucs & queens shop', 'Seasonal stock with waitlists when items sell out.'], ['Guide library', 'A searchable set of beekeeping guides for members.'], ['Community forum', 'A space for students to ask questions and share progress.']],
+    mobile: true,
+  },
+  heckto: {
+    brief: 'A UK studio that works only with AI — websites, custom software, AI commercials and brand visuals — needed a site that feels as ambitious as the work.',
+    challenge: 'Four very different services had to sit under one brand, in three languages, with a clear way to start a conversation.',
+    built: [['Service pages', 'One page per service: AI websites, AI software, AI commercials and AI visuals.'], ['Three languages', 'English, Italian and German versions of the site.'], ['Work & blog', 'A showcase of projects and a blog for studio news.'], ['Fast enquiries', 'WhatsApp, call and “Let’s talk” buttons on every page.']],
+    mobile: true,
+  },
+  'master-copies': {
+    brief: 'A Dubai handbag retailer shipping worldwide needed a premium store that lets shoppers browse by brand and order the way they prefer.',
+    challenge: 'Many customers like to ask before they buy, so the store had to support both chat ordering and a normal online checkout.',
+    built: [['Shop by brand', 'Collections organised by designer for quick browsing.'], ['AED pricing', 'Prices in UAE dirham with worldwide shipping.'], ['WhatsApp ordering', 'One tap to ask about or order a bag over WhatsApp.'], ['PayPal checkout', 'A standard online checkout for international buyers.']],
+    mobile: true,
+  },
+  zalford: {
+    brief: 'A Pakistani anti-tarnish jewellery brand wanted its own online store instead of selling only through social media.',
+    challenge: 'Most shoppers in Pakistan prefer to pay when the parcel arrives, so the checkout had to be built around cash on delivery.',
+    built: [['Product catalogue', 'Jewellery collections with clear photos and details.'], ['PKR pricing', 'Prices in Pakistani rupees.'], ['Cash on delivery', 'A checkout built around COD orders.'], ['Mobile-first', 'Designed for shoppers who arrive from Instagram on their phones.']],
+    mobile: true,
+  },
+  'madrid-yoga-retreat': {
+    brief: 'An English-language guide to yoga and wellbeing in Madrid, helping visitors and expats find studios, classes and retreats.',
+    challenge: 'A directory is only useful if it is easy to filter and keeps growing, so listings had to be structured and easy to add.',
+    built: [['Filterable listings', 'Studios and retreats that can be narrowed down by what you need.'], ['Guides', 'Articles about yoga and wellbeing in the city.'], ['Suggest a listing', 'A form so studios and readers can add new places.'], ['Search-friendly', 'Built so each listing and guide can be found on Google.']],
+    mobile: true,
+  },
+  adwortise: {
+    brief: 'A digital marketing agency serving the US, UK and Pakistan needed a website that turns visitors into audit requests.',
+    challenge: 'The agency sells to many industries in many cities, so the site needed pages that speak to each one without becoming a maze.',
+    built: [['Service pages', 'A page for each marketing service.'], ['Industry & location pages', 'Pages aimed at specific industries and cities.'], ['Free-audit form', 'A lead form offering a free marketing audit.'], ['Local SEO', 'Structure built to rank in each target location.']],
+    mobile: true,
+  },
+  fashfolio: {
+    brief: 'An online fashion and beauty journal that needed a clean editorial home for its stories.',
+    challenge: 'Editorial sites live on readability and discovery: readers need to find the next story quickly.',
+    built: [['Editorial layout', 'A magazine-style design that puts photography first.'], ['Categories', 'Stories grouped by topic.'], ['Search', 'Site search across the archive.'], ['Newsletter', 'Sign-up to keep readers coming back.']],
+    mobile: true,
+  },
+  'dhaga-button': {
+    brief: 'A trading business with several outlets needed sales, stock and accounts in one system instead of separate registers and spreadsheets.',
+    challenge: 'Stock moves between locations every day, and every outlet’s sales and accounts had to add up in one place.',
+    built: [['Sales & accounts', 'Sales and accounts across all outlets in one system.'], ['Stock by location', 'Live stock levels for every outlet.'], ['Transfers', 'Stock transfers between locations with a full record.'], ['Live daily', 'In use every day for the business’s operations.']],
+  },
+  'speedex-fiber': {
+    brief: 'A fibre internet provider needed one system for new customers, monthly billing and the teams working in the field.',
+    challenge: 'Onboarding, billing and field work were tracked separately, which made it hard for management to see the full picture.',
+    built: [['Customer onboarding', 'New connections recorded from first request to activation.'], ['Billing', 'Customer billing in the same system.'], ['Field-team tracking', 'Field jobs assigned and followed up.'], ['Management dashboards', 'Dashboards that show the state of the business.']],
+  },
+};
+
 /** descriptive alt text for project screenshots */
 export const workAlt = (w: { title: string; cat: string; place?: string; url?: string }) =>
   w.url
@@ -118,6 +181,16 @@ export const PROCESS: [string, string][] = [
   ['Build & test', 'Short iterations, continuous code access, code review and automated tests on critical paths.'],
   ['Launch', 'Deployment, data migration, training and documentation, handed over in plain language.'],
   ['Support & grow', 'Monitoring, updates, backups and new features as your business evolves.'],
+];
+
+/** Detailed steps for /process (same six stages as PROCESS, with what the client receives at each one). */
+export const PROCESS_STEPS: { title: string; body: string; out: string[] }[] = [
+  { title: 'Discovery', body: 'We learn how your business actually runs — who does what, where time is lost and which problems are worth solving first.', out: ['A kick-off call with the people who will build it', 'A map of your current workflow', 'A short list of priorities we agree on'] },
+  { title: 'Scope & plan', body: 'Everything is written down before work starts: what we build, in which order, for what price, and the risks we can already see.', out: ['A written scope in plain language', 'Milestones with dates', 'A fixed price or a monthly retainer'] },
+  { title: 'Design', body: 'Screens are designed and clicked through before production code, so changes cost minutes instead of weeks.', out: ['Wireframes of the key screens', 'A clickable prototype', 'Your sign-off before we build'] },
+  { title: 'Build & test', body: 'Short iterations with a working demo at every milestone. The code lives in your repository from day one.', out: ['Access to the code from the first day', 'A demo at the end of each milestone', 'Automated tests on the critical paths'] },
+  { title: 'Launch', body: 'We deploy, move your data, train your team and hand over documentation anyone can follow.', out: ['Deployment to your hosting', 'Data migration and checks', 'Training and written documentation'] },
+  { title: 'Support & grow', body: 'After launch we keep it fast, safe and up to date — and add features as your business changes.', out: ['Monitoring and backups', 'Security and plugin updates', 'New features when you need them'] },
 ];
 
 export const FAQ: [string, string][] = [
