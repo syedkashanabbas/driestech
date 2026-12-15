@@ -55,7 +55,8 @@ function render(md: string) {
   renderer.checkbox = ({ checked }) => `<span class="tick" aria-hidden="true">${checked ? '✓' : '□'}</span> `;
   renderer.table = (token) => {
     const head = token.header.map((c) => `<th>${marked.Parser.parseInline(c.tokens)}</th>`).join('');
-    const rows = token.rows.map((r) => `<tr>${r.map((c) => `<td>${marked.Parser.parseInline(c.tokens)}</td>`).join('')}</tr>`).join('');
+    const labels = token.header.map((c) => c.text.replace(/[*_`"<>]/g, '').trim());
+    const rows = token.rows.map((r) => `<tr>${r.map((c, i) => `<td data-label="${labels[i] || ''}">${marked.Parser.parseInline(c.tokens)}</td>`).join('')}</tr>`).join('');
     return `<div class="table-wrap"><table><thead><tr>${head}</tr></thead><tbody>${rows}</tbody></table></div>`;
   };
   const html = marked.parse(md, { renderer, gfm: true, async: false }) as string;

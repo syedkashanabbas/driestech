@@ -48,11 +48,13 @@ export function Chrome({ page }: { page: string }) {
             <li><a href={SITE.social.linkedin} target="_blank" rel="noopener">LinkedIn</a></li>
             <li><a href={SITE.social.instagram} target="_blank" rel="noopener">Instagram</a></li>
             <li><a href={`mailto:${SITE.email}`}>Email</a></li>
+            <li><a href={SITE.whatsapp} target="_blank" rel="noopener">WhatsApp</a></li>
+            <li><a href={`tel:${SITE.phoneHref}`}>Call {SITE.phone}</a></li>
           </ul>
         </div>
         <div className="menu__media">
           <img src="/images/studio.webp" alt="" width={1400} height={933} loading="lazy" />
-          <p className="menu__caption">Karachi, Sindh — building since 2024</p>
+          <p className="menu__caption">Karachi, Sindh — 5+ years, 250+ projects</p>
         </div>
       </nav>
     </>
