@@ -1,5 +1,5 @@
 import Page from '@/components/Page';
-import { Hero, SectionHead, Accordion, LinkArrow, JsonLd } from '@/components/ui';
+import { Hero, SectionHead, Accordion, LinkArrow, JsonLd, Img } from '@/components/ui';
 import { PROCESS } from '@/lib/content';
 import { meta, graph, crumbsLd } from '@/lib/seo';
 import { abs } from '@/lib/site';
@@ -48,9 +48,18 @@ export default function About() {
       </section>
       <section className="section section--paper" aria-labelledby="people-title">
         <SectionHead title={['The people', 'behind it']} id="people-title">
-          <p className="note">Engineers, designers and builders who obsess over every detail.</p>
+          <p className="note">Syed Kashan Abbas Naqvi, Anas Ashfaq and Prem Kumar — plus the specialists we bring in per project.</p>
           <LinkArrow href="/team">Meet the team</LinkArrow>
         </SectionHead>
+        <div className="team-gallery">
+          {[
+            ['team-candid-kashan', 'Syed Kashan Abbas Naqvi, CEO & Founder of DriesTech'],
+            ['team-candid-anas', 'Anas Ashfaq, WordPress Developer at DriesTech'],
+            ['team-candid-prem', 'Prem Kumar, Full-Stack Developer at DriesTech'],
+          ].map(([img, alt]) => (
+            <figure className="team-gallery__item" data-reveal="" key={img}><Img name={img} alt={alt} w={720} h={960} /></figure>
+          ))}
+        </div>
       </section>
     </Page>
   );

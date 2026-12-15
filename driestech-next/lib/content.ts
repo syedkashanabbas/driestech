@@ -83,13 +83,19 @@ export const TECH: [string, string, string][] = [
   ['Docker & Cloud', 'DevOps', 'Containerised deploys, backups and monitoring.'],
 ];
 
-export type Leader = { first: string; last: string; role: string; body: string; img: string };
+export type Leader = { first: string; last: string; role: string; body: string; img: string; tags: string[]; linkedin: string; sameAs?: string[] };
 export const LEADERS: Leader[] = [
-  { first: 'Syed Kashan', last: 'Abbas Naqvi', role: 'CEO & Founder', body: 'Founded DriesTech in Karachi to give businesses software they fully own. Leads strategy, client partnerships and product direction.', img: 'team-01' },
-  // TODO: send the real role + a one-line bio for Anas and Prem
-  { first: 'Anas', last: 'Ashfaq', role: 'Core Team', body: 'Part of the core team that plans, builds and ships DriesTech projects for clients in Pakistan and abroad.', img: 'team-02' },
-  { first: 'Prem', last: 'Kumar', role: 'Core Team', body: 'Part of the core team that plans, builds and ships DriesTech projects for clients in Pakistan and abroad.', img: 'team-03' },
+  { first: 'Syed Kashan', last: 'Abbas Naqvi', role: 'CEO & Founder', img: 'team-syed-kashan-abbas-naqvi',
+    body: 'Full-stack developer specialised in backend development and AI-driven solutions. Founded DriesTech in Karachi to give businesses software they fully own, and leads strategy, client partnerships and product direction. His own builds include a hospital CRM with a public portal, health-insurance management and gym management systems.',
+    tags: ['Full-stack', 'Backend', 'AI solutions'], linkedin: 'https://pk.linkedin.com/in/syedkashanabbasnaqvi', sameAs: ['https://syedkashanportfolio.netlify.app/'] },
+  { first: 'Anas', last: 'Ashfaq', role: 'WordPress Developer', img: 'team-anas-ashfaq',
+    body: 'WordPress developer with 4+ years of experience building business websites and WooCommerce stores — from corporate sites to online shops with payments, bookings and WhatsApp ordering — for clients in Pakistan and abroad.',
+    tags: ['WordPress', 'WooCommerce', 'Elementor'], linkedin: 'https://www.linkedin.com/in/anas-ashfaq-361476236/' },
+  { first: 'Prem', last: 'Kumar', role: 'Full-Stack Developer', img: 'team-prem-kumar',
+    body: 'Full-stack developer who builds the web applications, dashboards and integrations behind DriesTech projects, taking features from database to interface.',
+    tags: ['Full-stack', 'Web apps', 'APIs'], linkedin: 'https://www.linkedin.com/in/prem-kumar-fsdev/' },
 ];
+
 
 
 export const INDUSTRIES: [string, string, string][] = [
