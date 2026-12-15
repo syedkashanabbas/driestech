@@ -196,7 +196,7 @@ function scrollAnimations() {
   if (!('IntersectionObserver' in window)) { $$('[data-reveal]').forEach((el) => el.classList.add('is-in')); }
   const io = !('IntersectionObserver' in window) ? { observe() {}, unobserve() {} } : new IntersectionObserver((entries) => entries.forEach((en) => {
     if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); }
-  }), { rootMargin: '0px 0px -8% 0px' });
+  }), { rootMargin: '0px 0px -2% 0px' });
   $$('[data-reveal]').forEach((el) => io.observe(el));
 
   // sticky stack: image settle + count
