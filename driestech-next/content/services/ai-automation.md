@@ -83,4 +83,4 @@ AI projects fail when they are disconnected from real operations. Because we als
 
 ## Start small
 
-Pick one repetitive task that annoys your team. We will tell you whether it can be automated, how, and what it would take. Email driestech@gmail.com or call +92 335 2049834.
+Pick one repetitive task that annoys your team. We will tell you whether it can be automated, how, and what it would take. Email driestech@gmail.com or call +92 314 0300572.

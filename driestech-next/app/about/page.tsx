@@ -6,7 +6,7 @@ import { abs } from '@/lib/site';
 
 export const metadata = meta({
   title: 'About DriesTech — Software House & IT Company in Karachi',
-  description: 'About DriesTech: founded in 2025 in Karachi by Syed Kashan Abbas Naqvi. Transparent, milestone-based custom software development with zero vendor lock-in.',
+  description: 'About DriesTech, a Karachi software house led by Syed Kashan Abbas Naqvi: 5+ years and 250+ projects, milestone-based delivery and zero vendor lock-in.',
   path: '/about',
 });
 
@@ -17,7 +17,7 @@ export default function About() {
       <Hero
         h1={['Built in', 'Karachi']}
         lead="A young studio with a simple promise: software you fully own."
-        note={<p>DriesTech was founded in 2025 by Syed Kashan Abbas Naqvi, with the team shipping client work since 2024. We are a small, senior team of 2–10 people — which means you always talk to the people actually writing your code.</p>}
+        note={<p>Our team has 5+ years and 250+ projects of client work behind it — websites, online stores and business systems for clients in Pakistan, the UAE, Spain, Canada and beyond. In 2025 Syed Kashan Abbas Naqvi brought it together as DriesTech. We stay deliberately small, so you always talk to the people actually building your product.</p>}
         breadcrumb={[{ href: '/about', label: 'About' }]}
       />
       <section className="section section--volt" aria-labelledby="story-title">

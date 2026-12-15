@@ -30,7 +30,7 @@ Clean, fast, mobile-first websites for SMEs and B2B companies in Pakistan and ab
 Dashboards, portals, booking systems, quoting tools and internal platforms with user roles, permissions and reporting. This is where most of our engineering effort goes.
 
 ### Full-stack platforms
-End-to-end products using Laravel or Node.js on the back end and React on the front end, with APIs ready for a mobile app later. For example, Qaabil, a learning platform, and operations tooling for SpeedEx Fiber, an ISP.
+End-to-end products using Laravel or Node.js on the back end and React on the front end, with APIs ready for a mobile app later. For example, operations tooling for SpeedEx Fiber, an ISP.
 
 ### Rebuilds and rescues
 Slow WordPress sites, abandoned projects and legacy PHP apps that nobody wants to touch. We audit, stabilise and refactor or rebuild, depending on what makes economic sense.
@@ -74,10 +74,10 @@ Every choice is widely used, so you can hire developers for it later without dep
 
 ## Why choose DriesTech as your web development company in Karachi
 
-You work directly with the developers, not an account manager relaying messages. Scope and milestones are clear before we start, you have continuous access to the code, and documentation is part of delivery. We have been shipping client work since 2024 and serve clients across Pakistan, the UK, EU, Gulf and US.
+You work directly with the developers, not an account manager relaying messages. Scope and milestones are clear before we start, you have continuous access to the code, and documentation is part of delivery. Our team has 5+ years and 250+ projects of client work behind it and serve clients across Pakistan, the UK, EU, Gulf and US.
 
 If you are comparing more than one web development company in Karachi, ask each one who will write the code, who owns it, and how changes are handled after launch. We are happy to answer all three in writing.
 
 ## Let's build it
 
-Share what you need, even if it is a rough idea. Email driestech@gmail.com or call +92 335 2049834 and we will reply with practical next steps.
+Share what you need, even if it is a rough idea. Email driestech@gmail.com or call +92 314 0300572 and we will reply with practical next steps.

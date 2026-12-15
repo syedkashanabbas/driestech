@@ -11,9 +11,9 @@ export const SITE = {
   description:
     'DriesTech is a software house in Karachi building custom software, CRM systems, websites, mobile apps, e-commerce, AI automation, DevOps and IoT for SMEs and B2B teams.',
   email: 'driestech@gmail.com',
-  phone: '+92 335 2049834',
-  phoneHref: '+923352049834',
-  whatsapp: 'https://wa.me/923352049834',
+  phone: '+92 314 0300572',
+  phoneHref: '+923140300572',
+  whatsapp: 'https://wa.me/923140300572',
   city: 'Karachi',
   region: 'Sindh',
   country: 'PK',

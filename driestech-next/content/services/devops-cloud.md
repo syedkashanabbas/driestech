@@ -93,4 +93,4 @@ We are developers first, so we understand the applications we deploy: how Larave
 
 ## Get a hosting health check
 
-Not sure how safe your current setup is? Ask us for an audit. Email driestech@gmail.com or call +92 335 2049834.
+Not sure how safe your current setup is? Ask us for an audit. Email driestech@gmail.com or call +92 314 0300572.

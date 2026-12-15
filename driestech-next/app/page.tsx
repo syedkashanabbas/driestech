@@ -46,8 +46,8 @@ export default function Home() {
         <div className="work-grid">
           {WORK.slice(0, 4).map((w) => (
             <a className="work-card" href={`/work#${slugify(w.title)}`} data-reveal="" key={w.title}>
-              <div className="work-card__media"><Img name={w.img} alt={`${w.title} project preview`} /></div>
-              <div className="work-card__meta"><h3 className="work-card__title">{w.title}</h3><span className="work-card__cat">{w.cat}</span></div>
+              <div className="work-card__media"><Img name={w.img} alt={`${w.title} website by DriesTech`} /></div>
+              <div className="work-card__meta"><h3 className="work-card__title">{w.title}</h3><span className="work-card__cat">{w.cat}{w.place ? ` · ${w.place}` : ''}</span></div>
               <p>{w.desc}</p>
             </a>
           ))}
@@ -64,12 +64,11 @@ export default function Home() {
         </div>
       </section>
       <section className="section section--paper" aria-label="DriesTech in numbers">
-        {/* PLACEHOLDER numbers — replace with real figures */}
         <div className="stats">
-          <div className="stat"><b data-count="25" data-suffix="+">25+</b><span>Projects shipped</span></div>
-          <div className="stat"><b data-count="12">12</b><span>Industries served</span></div>
+          <div className="stat"><b data-count="5" data-suffix="+">5+</b><span>Years of experience</span></div>
+          <div className="stat"><b data-count="250" data-suffix="+">250+</b><span>Projects delivered</span></div>
+          <div className="stat"><b data-count="6" data-suffix="+">6+</b><span>Countries served</span></div>
           <div className="stat"><b data-count="100" data-suffix="%">100%</b><span>Code ownership</span></div>
-          <div className="stat"><b data-count="24" data-suffix="/7">24/7</b><span>Monitoring &amp; support</span></div>
         </div>
       </section>
       {posts.length > 0 && (

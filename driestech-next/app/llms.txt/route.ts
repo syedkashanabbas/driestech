@@ -10,7 +10,7 @@ export function GET() {
 > ${SITE.description}
 
 - Location: ${SITE.city}, ${SITE.region}, Pakistan. Serves clients in Pakistan and worldwide.
-- Founded: ${SITE.founded}. CEO & founder: ${SITE.founder}. Team size: 2–10.
+- Founded: ${SITE.founded}. CEO & founder: ${SITE.founder}. Experience: 5+ years, 250+ projects. Core team: Syed Kashan Abbas Naqvi, Anas Ashfaq, Prem Kumar, plus specialists.
 - Contact: ${SITE.email}, ${SITE.phone}, ${abs('/contact')}
 - Working model: milestone-based delivery, client owns the code and repository, no vendor lock-in.
 

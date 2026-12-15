@@ -6,7 +6,7 @@ import { SITE, abs } from '@/lib/site';
 
 export const metadata = meta({
   title: 'Contact DriesTech — Start Your Software Project in Karachi',
-  description: 'Contact DriesTech in Karachi to start your custom software, CRM, website or mobile app project. Email driestech@gmail.com or call +92 335 2049834.',
+  description: 'Contact DriesTech in Karachi to start your custom software, CRM, website or mobile app project. Email driestech@gmail.com or call +92 314 0300572.',
   path: '/contact',
 });
 

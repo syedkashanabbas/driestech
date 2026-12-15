@@ -47,15 +47,18 @@ export const CAPS: [string, string, string][] = [
   ['IT consulting', 'Strategy & architecture', 'work-03'],
 ];
 
-export type Work = { title: string; cat: string; desc: string; img: string; tags: string[] };
+export type Work = { title: string; cat: string; desc: string; img: string; tags: string[]; url?: string; place?: string };
 export const WORK: Work[] = [
-  { title: 'Dhaga Button', cat: 'Trading software', desc: 'Sales and accounts across outlets, stock and transfers by location — Laravel & Livewire business workflows, live for daily operations.', img: 'work-01', tags: ['Laravel', 'Livewire', 'ERP'] },
-  { title: 'Qaabil', cat: 'Learning platform', desc: 'A learning platform with course management, student progress tracking and an admin panel the team runs on its own.', img: 'work-02', tags: ['Laravel', 'Filament', 'LMS'] },
-  { title: 'SpeedEx Fiber', cat: 'ISP operations', desc: 'Customer onboarding, billing and field-team tracking for a fibre internet provider, with dashboards for management.', img: 'work-03', tags: ['CRM', 'Billing', 'Dashboards'] },
-  { title: 'Factory ERP', cat: 'On-site manufacturing', desc: 'An on-site manufacturing ERP covering production orders, raw material stock and shift reporting.', img: 'work-04', tags: ['ERP', 'IoT', 'Reports'] },
-  // PLACEHOLDER case studies
-  { title: 'Retail POS', cat: 'Point of sale', desc: 'A fast, offline-capable point-of-sale and inventory app for multi-branch retail. (Placeholder case study.)', img: 'work-05', tags: ['Flutter', 'Offline', 'POS'] },
-  { title: 'Clinic Connect', cat: 'Healthcare portal', desc: 'Appointments, SSO-secured patient records and reminders for a group of clinics. (Placeholder case study.)', img: 'work-06', tags: ['SSO', 'React', 'Node.js'] },
+  { title: 'Unspoiled Spain', cat: 'Travel booking', place: 'Madrid, Spain', url: 'https://adventuresinunspoiledspain.com/', desc: 'Booking website for small-group food, wine and wellbeing day trips from Madrid — bookable experiences, prices in five currencies, a journal and Google reviews.', img: 'work-adventuresinunspoiledspain', tags: ['WooCommerce', 'Bookings', 'Multi-currency'] },
+  { title: 'ABC Bees', cat: 'E-commerce & courses', place: 'Alberta, Canada', url: 'https://abcbees.ca/', desc: 'Online store and learning hub for a Canadian beekeeping school — paid courses, nucs and queens for sale, waitlists, a guide library and a community forum.', img: 'work-abcbees', tags: ['WooCommerce', 'Courses', 'Elementor'] },
+  { title: 'Shkara Global', cat: 'Corporate group', place: 'Dubai, UAE', url: 'https://shkaraglobal.com/', desc: 'Corporate website for a Dubai-based holding group with health, logistics, digital and fintech businesses across the UAE, Iraq, Jordan and India.', img: 'work-shkaraglobal', tags: ['WordPress', 'Elementor', 'Corporate'] },
+  { title: 'Master Copies', cat: 'Luxury retail', place: 'Dubai, UAE', url: 'https://mastercopies.shop/', desc: 'Designer handbag store shipping from Dubai worldwide — shop by brand, AED pricing, WhatsApp ordering and PayPal checkout.', img: 'work-mastercopies', tags: ['WooCommerce', 'PayPal', 'WhatsApp'] },
+  { title: 'Zalford', cat: 'Jewellery store', place: 'Pakistan', url: 'https://zalford.com/', desc: 'E-commerce store for an anti-tarnish jewellery brand in Pakistan, with PKR pricing and cash on delivery.', img: 'work-zalford', tags: ['WooCommerce', 'COD', 'Fashion'] },
+  { title: 'Madrid Yoga Retreat', cat: 'Wellness directory', place: 'Madrid, Spain', url: 'https://madridyogaretreat.com/', desc: 'English-language directory of yoga and wellbeing in Madrid, with filterable listings, guides and a suggest-a-listing form.', img: 'work-madridyogaretreat', tags: ['WordPress', 'Directory', 'SEO'] },
+  { title: 'Adwortise', cat: 'Agency website', place: 'Karachi & London', url: 'https://adwortise.com/', desc: 'Lead-generation website for a digital marketing agency serving the US, UK and Pakistan — service, industry and location pages plus a free-audit form.', img: 'work-adwortise', tags: ['WordPress', 'Lead gen', 'Local SEO'] },
+  { title: 'Fashfolio', cat: 'Fashion magazine', place: 'Online', url: 'http://fashfolio.com/', desc: 'Editorial fashion and beauty journal with categories, search and a newsletter.', img: 'work-fashfolio', tags: ['WordPress', 'Editorial', 'Blog'] },
+  { title: 'Dhaga Button', cat: 'Trading software', place: 'Pakistan', desc: 'Sales and accounts across outlets, stock and transfers by location — Laravel & Livewire business workflows, live for daily operations.', img: 'work-01', tags: ['Laravel', 'Livewire', 'ERP'] },
+  { title: 'SpeedEx Fiber', cat: 'ISP operations', place: 'Pakistan', desc: 'Customer onboarding, billing and field-team tracking for a fibre internet provider, with dashboards for management.', img: 'work-03', tags: ['CRM', 'Billing', 'Dashboards'] },
 ];
 export const slugify = (t: string) => t.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
 
@@ -67,7 +70,7 @@ export const PRINCIPLES: [string, string][] = [
   ['Zero lock-in', 'No proprietary dependencies or hidden code. The software is entirely yours — maintain, extend or move it any time.'],
 ];
 
-export const CLIENTS = ['Qaabil', 'Dhaga Button', 'SpeedEx Fiber', /* PLACEHOLDER → */ 'Northwind', 'Lumen Retail', 'Karachi Clinics', 'Indus Foods', 'Arcade Labs'];
+export const CLIENTS = ['ABC Bees', 'Unspoiled Spain', 'Shkara Global', 'Master Copies', 'Zalford', 'Corporate Technologies', 'Adwortise', 'Dhaga Button', 'SpeedEx Fiber', 'fluxxIT', 'Madrid Yoga Retreat', 'JisuLife', 'Wear In Law', 'Fashfolio'];
 
 export const TECH: [string, string, string][] = [
   ['Laravel', 'Backend', 'High-performance backends, clean data models and scalable architecture.'],
@@ -82,22 +85,12 @@ export const TECH: [string, string, string][] = [
 
 export type Leader = { first: string; last: string; role: string; body: string; img: string };
 export const LEADERS: Leader[] = [
-  { first: 'Syed Kashan', last: 'Abbas Naqvi', role: 'CEO & Founder', body: 'Founded DriesTech in Karachi to give SMEs software they fully own. Leads strategy, client partnerships and product direction.', img: 'team-01' },
-  // PLACEHOLDER team members below — replace with real people
-  { first: 'Ayesha', last: 'Siddiqui', role: 'Chief Technology Officer', body: 'Owns architecture across Laravel, Node and mobile. Makes sure every build is testable, documented and ready to scale.', img: 'team-02' },
-  { first: 'Hamza', last: 'Raza', role: 'Head of Engineering', body: 'Runs delivery milestone by milestone. Keeps code reviews strict and release days boring — in the best way.', img: 'team-03' },
-  { first: 'Mehwish', last: 'Ali', role: 'Lead Product Designer', body: 'Turns messy workflows into interfaces people enjoy. Research, UX, design systems and every pixel in between.', img: 'team-04' },
-  { first: 'Bilal', last: 'Ahmed', role: 'DevOps & Cloud Lead', body: 'Pipelines, servers, backups and monitoring. If it deploys, scales or stays up at 3 AM, it went through Bilal.', img: 'team-05' },
-  { first: 'Zara', last: 'Khan', role: 'Business Development', body: 'First point of contact for new partners. Scopes projects honestly and keeps communication clear from day one.', img: 'team-06' },
+  { first: 'Syed Kashan', last: 'Abbas Naqvi', role: 'CEO & Founder', body: 'Founded DriesTech in Karachi to give businesses software they fully own. Leads strategy, client partnerships and product direction.', img: 'team-01' },
+  // TODO: send the real role + a one-line bio for Anas and Prem
+  { first: 'Anas', last: 'Ashfaq', role: 'Core Team', body: 'Part of the core team that plans, builds and ships DriesTech projects for clients in Pakistan and abroad.', img: 'team-02' },
+  { first: 'Prem', last: 'Kumar', role: 'Core Team', body: 'Part of the core team that plans, builds and ships DriesTech projects for clients in Pakistan and abroad.', img: 'team-03' },
 ];
-export const TEAM_REST: [string, string][] = [
-  ['Usman Tariq', 'Senior Laravel Developer'], ['Fatima Noor', 'Flutter Developer'], ['Ali Hassan', 'Full-Stack Developer (MERN)'],
-  ['Sana Iqbal', 'QA & Test Automation'], ['Danish Mirza', 'React Native Developer'], ['Hira Shah', 'UI Designer'],
-  ['Omer Farooq', 'Backend Engineer'], ['Maryam Javed', 'Project Coordinator'], ['Taha Qureshi', 'AI Integration Engineer'],
-  ['Areeba Malik', 'Frontend Developer'], ['Saad Rehman', 'Database Engineer'], ['Noor Fatima', 'Content & SEO'],
-  ['Hassan Jafri', 'IoT Engineer'], ['Iqra Aslam', 'Junior Developer'], ['Fahad Sheikh', 'Support Engineer'],
-  ['Laiba Anwar', 'Marketing Associate'], ['Rayyan Abbas', 'Intern, Engineering'],
-];
+
 
 export const INDUSTRIES: [string, string, string][] = [
   ['Retail & trading', 'POS, stock, outlets', 'work-01'], ['Education', 'LMS & student portals', 'work-02'],

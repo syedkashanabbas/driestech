@@ -1,12 +1,12 @@
 import Page from '@/components/Page';
-import { Hero, Stack, Rest, JsonLd } from '@/components/ui';
-import { LEADERS, TEAM_REST } from '@/lib/content';
+import { Hero, Stack, SectionHead, LinkArrow, JsonLd } from '@/components/ui';
+import { LEADERS } from '@/lib/content';
 import { meta, graph, crumbsLd } from '@/lib/seo';
 import { abs } from '@/lib/site';
 
 export const metadata = meta({
   title: 'Our Team — Engineers & Designers in Karachi | DriesTech',
-  description: 'Meet the DriesTech team: engineers, designers and builders in Karachi led by CEO & founder Syed Kashan Abbas Naqvi, crafting custom software, CRMs and apps.',
+  description: 'Meet the DriesTech team in Karachi: CEO & founder Syed Kashan Abbas Naqvi, Anas Ashfaq and Prem Kumar, with specialists building software, websites and apps.',
   path: '/team',
 });
 
@@ -28,7 +28,13 @@ export default function Team() {
         label="Leadership"
         items={LEADERS.map((l, i) => ({ id: `leader-${i + 1}`, title: [l.first, l.last], role: l.role, body: l.body, img: l.img, alt: `Portrait of ${l.first} ${l.last}, ${l.role} at DriesTech` }))}
       />
-      <Rest title={['Meet the', 'rest of', 'the team', 'members']} rows={TEAM_REST.map(([n, r], i) => [n, r, `team-${String(i + 7).padStart(2, '0')}`])} id="rest-title" />
+      <section className="section section--volt" aria-labelledby="rest-title">
+        <SectionHead title={['And the', 'specialists']} id="rest-title">
+          <p className="lead serif">Behind the core team is a wider bench of developers, designers and specialists we bring in per project.</p>
+          <p className="note">They work with our clients under NDA, so we keep their names private. Want to join them?</p>
+          <LinkArrow href="/contact#careers">Work with us</LinkArrow>
+        </SectionHead>
+      </section>
     </Page>
   );
 }

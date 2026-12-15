@@ -112,7 +112,7 @@ The company has a React dashboard and a TypeScript Node.js API. **React Native**
 
 ### Learning or content platform
 
-A platform similar in shape to Qaabil, a learning platform we have worked on, needs good media handling, user accounts and progress tracking. Both frameworks work; the choice depends on the existing web stack and team.
+A learning platform needs good media handling, user accounts and progress tracking. Both frameworks work; the choice depends on the existing web stack and team.
 
 If you are planning an app, our [mobile app development](/services/mobile-app-development) team works with both frameworks and will recommend one with written reasons.
 

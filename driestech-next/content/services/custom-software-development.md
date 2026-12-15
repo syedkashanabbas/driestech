@@ -80,10 +80,10 @@ Docker-based deployments on cloud hosting of your choice, with backups and monit
 
 ## Why DriesTech for custom software development in Karachi
 
-Large agencies often put a sales layer and a project manager between you and the code. We do not. As a Karachi-based team that has been shipping client work since 2024, we keep the structure lean: clear scope, honest estimates, continuous code access and documentation as part of the job, not an upsell.
+Large agencies often put a sales layer and a project manager between you and the code. We do not. As a Karachi-based team with 5+ years of client work behind it, we keep the structure lean: clear scope, honest estimates, continuous code access and documentation as part of the job, not an upsell.
 
 We work with businesses across Pakistan and with international clients in the UK, EU, Gulf and US, so time zones are rarely an obstacle.
 
 ## Ready to talk?
 
-Tell us what is slowing your team down. We will help you decide whether custom software development is the right move and what a sensible first milestone looks like. Email driestech@gmail.com or call +92 335 2049834 to start the conversation.
+Tell us what is slowing your team down. We will help you decide whether custom software development is the right move and what a sensible first milestone looks like. Email driestech@gmail.com or call +92 314 0300572 to start the conversation.

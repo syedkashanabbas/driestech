@@ -26,7 +26,7 @@ Website ab technically tayyar hai. Neeche ka kaam asli traffic lata hai: **Googl
 
 ## 2. Reviews: local ranking ka #1 factor
 
-- Har purane client se **Google review** maango. Dhaga Button, Qaabil aur SpeedEx se shuru karo.
+- Har purane client se **Google review** maango. ABC Bees, Unspoiled Spain, Shkara Global, Dhaga Button aur SpeedEx se shuru karo.
   - Google Business Profile se "Get more reviews" wala link copy karke WhatsApp par bhejo.
 - Target: pehle 3 mahine mein 10–15 asli reviews. Har review ka reply karo.
 - Fake ya khareede hue reviews kabhi nahi. Google profile suspend kar deta hai.
@@ -61,7 +61,7 @@ Agle posts ke liye keywords (commercial intent pehle):
 | IoT development company Pakistan ✅ | Service page (likh diya) |
 | POS software for retail in Pakistan | Blog (agar POS banate ho toh service page bhi) |
 | inventory management software Pakistan | Blog |
-| school management system Pakistan | Blog / case study (Qaabil experience) |
+| WooCommerce store development Pakistan | Blog + case studies (ABC Bees, Zalford) |
 | ISP billing software Pakistan | Case study (SpeedEx Fiber) |
 | e-commerce website with JazzCash / Easypaisa integration | Blog |
 | Shopify vs custom e-commerce in Pakistan | Blog |

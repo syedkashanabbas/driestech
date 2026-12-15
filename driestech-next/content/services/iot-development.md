@@ -87,4 +87,4 @@ We also build the business software that sits around IoT data, from [custom soft
 
 ## Start with a pilot
 
-Tell us what you want to monitor and where. [Contact DriesTech](/contact), email driestech@gmail.com or call +92 335 2049834, and we will suggest a small, low-risk first step.
+Tell us what you want to monitor and where. [Contact DriesTech](/contact), email driestech@gmail.com or call +92 314 0300572, and we will suggest a small, low-risk first step.

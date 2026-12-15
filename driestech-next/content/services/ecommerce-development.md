@@ -84,4 +84,4 @@ Most store problems are operations problems, not design problems. Because we als
 
 ## Let's talk about your store
 
-Tell us what you sell, how you fulfil orders and where things go wrong today. We will recommend the simplest setup that works. Email driestech@gmail.com or call +92 335 2049834.
+Tell us what you sell, how you fulfil orders and where things go wrong today. We will recommend the simplest setup that works. Email driestech@gmail.com or call +92 314 0300572.

@@ -75,4 +75,4 @@ We understand how SMEs and B2B companies in Pakistan operate: credit sales, mult
 
 ## Talk to us
 
-Tell us where your current process breaks. We will suggest a first module that delivers value quickly. Email driestech@gmail.com or call +92 335 2049834.
+Tell us where your current process breaks. We will suggest a first module that delivers value quickly. Email driestech@gmail.com or call +92 314 0300572.
