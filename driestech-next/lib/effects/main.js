@@ -281,23 +281,48 @@ $$('.acc__btn').forEach((btn) => {
   });
 });
 
-/* ---------------- contact form (Netlify Forms) ---------------- */
+/* ---------------- contact form ----------------
+   1. NEXT_PUBLIC_WEB3FORMS_KEY set  -> sent via Web3Forms (works on Vercel / any host)
+   2. otherwise on Netlify            -> Netlify Forms
+   3. neither available               -> opens the visitor's email app with the message filled in */
 $$('form[data-netlify]').forEach((form) => {
   const status = $('.form-status', form);
+  const to = form.dataset.email || 'driestech@gmail.com';
+  const mailtoFallback = (data) => {
+    const body = ['name', 'email', 'company', 'type', 'budget', 'timeline', 'message']
+      .map((k) => `${k[0].toUpperCase() + k.slice(1)}: ${data.get(k) || '-'}`).join('\n');
+    location.href = `mailto:${to}?subject=${encodeURIComponent('New project enquiry — ' + (data.get('name') || ''))}&body=${encodeURIComponent(body)}`;
+    status.textContent = 'Your email app has opened with the message — just press send.';
+  };
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
+    const data = new FormData(form);
+    if (data.get('company_url')) { form.reset(); status.textContent = 'Thank you!'; return; } // bot honeypot
     status.textContent = 'Sending…';
     try {
-      const res = await fetch('/__forms.html', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: new URLSearchParams(new FormData(form)).toString(),
-      });
-      if (!res.ok) throw new Error(res.status);
+      let res;
+      if (form.dataset.web3forms) {
+        const payload = Object.fromEntries(data.entries());
+        delete payload['form-name']; delete payload.company_url;
+        res = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ access_key: form.dataset.web3forms, subject: 'New project enquiry from driestech website', from_name: 'DriesTech website', ...payload }),
+        });
+      } else if (location.hostname.endsWith('.netlify.app') || form.dataset.netlifyForms === '1') {
+        res = await fetch('/__forms.html', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: new URLSearchParams(data).toString(),
+        });
+      } else {
+        return mailtoFallback(data); // no form service configured (e.g. Vercel without a Web3Forms key)
+      }
+      if (!res.ok) throw new Error(String(res.status));
       form.reset();
       status.textContent = 'Thank you — we will get back to you within one working day.';
-    } catch {
-      status.textContent = 'Could not send right now. Please email driestech@gmail.com instead.';
+    } catch (err) {
+      status.textContent = `Could not send right now. Please email ${to} or WhatsApp us instead.`;
     }
   });
 });

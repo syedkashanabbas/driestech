@@ -10,7 +10,7 @@ export default function Privacy() {
       <p>This policy explains what personal data DriesTech (“we”, “us”), based in Karachi, Pakistan, collects through this website and how we use it. Questions: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
       <h2 id="what-we-collect">What we collect</h2>
       <ul>
-        <li><strong>Contact form:</strong> your name, email, company, project details and anything else you choose to send. The form is processed by our hosting provider, Netlify.</li>
+        <li><strong>Contact form:</strong> your name, email, company, project details and anything else you choose to send. The form is processed by our hosting or form provider (such as Vercel, Netlify or Web3Forms) and delivered to us by email.</li>
         <li><strong>Email, phone and WhatsApp:</strong> the details you share when you contact us directly.</li>
         <li><strong>Technical data:</strong> standard server logs (IP address, browser, pages requested) kept by our hosting provider for security and reliability.</li>
         <li><strong>Cookies:</strong> only if you accept them in the cookie banner (see below).</li>

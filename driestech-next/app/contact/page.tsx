@@ -29,7 +29,7 @@ export default function Contact() {
         <SectionHead title={['Start a', 'project']} id="form-title">
           <p className="lead serif text-volt">Your ideas are welcome. The more you tell us, the better our first answer.</p>
         </SectionHead>
-        <form className="form" name="project" method="POST" data-netlify="true" data-netlify-honeypot="company_url" action="/contact?sent=1#project">
+        <form className="form" name="project" data-web3forms={SITE.web3formsKey || undefined} data-email={SITE.email} data-netlify-forms={process.env.NEXT_PUBLIC_NETLIFY_FORMS || undefined} method="POST" data-netlify="true" data-netlify-honeypot="company_url" action="/contact?sent=1#project">
           <input type="hidden" name="form-name" value="project" />
           <p className="sr-only"><label>Leave empty <input name="company_url" tabIndex={-1} autoComplete="off" /></label></p>
           <div className="field"><label htmlFor="f-name">Your name</label><input id="f-name" name="name" autoComplete="name" placeholder="Jane Doe" required /></div>

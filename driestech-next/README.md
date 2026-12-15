@@ -28,7 +28,29 @@ npm run build      # writes the finished site to out/
 npm start          # preview out/ at http://localhost:3000
 ```
 
-## 3. Host on Netlify (no GitHub needed)
+## 3. Host on Vercel (recommended)
+Everything for Vercel is already set up (`vercel.json`: caching and security headers).
+
+**From the computer, with the Vercel CLI:**
+1. Open a terminal in the `driestech-next` folder.
+2. `npx vercel login` (one time only).
+3. `npx vercel` gives you a **preview link** for demos. `npx vercel --prod` makes the **live** site.
+4. On the first run, accept the default settings: Framework *Next.js*, Root `./`.
+
+**From the Vercel website:** when you import the project, set **Root Directory = `driestech-next`**. The rest is detected automatically.
+
+Netlify with a custom domain: set `NEXT_PUBLIC_NETLIFY_FORMS=1` (on `*.netlify.app` Netlify Forms are used automatically).
+
+**Environment Variables** (Vercel → Project → Settings → Environment Variables), then redeploy:
+| Name | Value | Required? |
+|---|---|---|
+| `NEXT_PUBLIC_WEB3FORMS_KEY` | free key from https://web3forms.com (enter your email and the key arrives) | Without it, the contact form opens the visitor's email app. With it, messages arrive straight in your email. |
+| `NEXT_PUBLIC_SITE_URL` | `https://your-domain.com` | Only for a custom domain. Without it, the Vercel production URL is used automatically. |
+| `NEXT_PUBLIC_GSC_VERIFICATION`, `NEXT_PUBLIC_BING_VERIFICATION`, `NEXT_PUBLIC_GA_ID`, `NEXT_PUBLIC_ADSENSE_CLIENT` | see sections 4–5 | Later |
+
+Vercel preview links (not `--prod`) are hidden from Google automatically, so demo links are safe to share.
+
+## 3b. Host on Netlify (alternative)
 1. Run `npm run build`.
 2. Open https://app.netlify.com → your existing **driestech** site → **Deploys**.
 3. Drag the **out** folder onto the deploy drop area. Done — the site is live in under a minute.

@@ -1,6 +1,10 @@
 // Global site settings. Change the domain here (or with NEXT_PUBLIC_SITE_URL) when you move to a custom domain.
 export const SITE = {
-  url: (process.env.NEXT_PUBLIC_SITE_URL || 'https://driestech.netlify.app').replace(/\/$/, ''),
+  url: (
+    process.env.NEXT_PUBLIC_SITE_URL ||
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : '') ||
+    'https://driestech.netlify.app'
+  ).replace(/\/$/, ''),
   name: 'DriesTech',
   legalName: 'DriesTech',
   tagline: 'Software house in Karachi',
@@ -20,6 +24,8 @@ export const SITE = {
     instagram: 'https://www.instagram.com/driestech',
   },
   gscVerification: process.env.NEXT_PUBLIC_GSC_VERIFICATION || '',
+  // free key from https://web3forms.com: contact-form messages are emailed to you (works on Vercel, no backend)
+  web3formsKey: process.env.NEXT_PUBLIC_WEB3FORMS_KEY || '',
   bingVerification: process.env.NEXT_PUBLIC_BING_VERIFICATION || '',
   adsenseClient: process.env.NEXT_PUBLIC_ADSENSE_CLIENT || '',
   gaId: process.env.NEXT_PUBLIC_GA_ID || '',
