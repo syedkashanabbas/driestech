@@ -9,7 +9,7 @@ export const SITE = {
   legalName: 'DriesTech',
   tagline: 'Software house in Karachi',
   description:
-    'DriesTech is a software house in Karachi building custom software, CRM systems, websites, mobile apps, e-commerce, AI automation, DevOps and IoT for SMEs and B2B teams.',
+    'DriesTech is a software house in Karachi building AI agents and chatbots, custom software, CRM systems, websites, mobile apps, e-commerce, DevOps and IoT for SMEs and B2B teams.',
   email: 'driestech@gmail.com',
   phone: '+92 314 0300572',
   phoneHref: '+923140300572',
@@ -35,6 +35,7 @@ export const abs = (path = '/') => SITE.url + (path.startsWith('/') ? path : `/$
 
 export const NAV = [
   { href: '/work', label: 'Work', key: 'work' },
+  { href: '/services/ai-agents', label: 'AI Agents', key: 'ai' },
   { href: '/services', label: 'Services', key: 'services' },
   { href: '/process', label: 'Process', key: 'process' },
   { href: '/about', label: 'About', key: 'about' },

@@ -22,10 +22,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const f = find(slug);
   if (!f) return {};
-  const kind = f.w.url ? 'website' : 'software';
+  const kind = f.w.url ? 'website' : f.w.cat.startsWith('AI ') ? 'development' : 'software';
   return meta({
     title: `${f.w.title} — ${f.w.cat} ${kind} case study | DriesTech`,
-    description: `${f.w.title} (${f.w.place}): ${f.w.desc}`.slice(0, 158),
+    description: `${f.w.title}${f.w.place ? ` (${f.w.place})` : ''}: ${f.w.desc}`.slice(0, 158),
     path: `/work/${slug}`,
     image: `/images/${f.w.img}.webp`,
   });
@@ -60,7 +60,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
           <div><dt>Industry</dt><dd>{w.cat}</dd></div>
           <div><dt>Location</dt><dd>{w.place || '—'}</dd></div>
           <div><dt>Built with</dt><dd>{w.tags.join(' · ')}</dd></div>
-          <div><dt>{w.url ? 'Live site' : 'Status'}</dt><dd>{w.url ? <a href={w.url} target="_blank" rel="noopener">{host} ↗</a> : 'In daily use (private system)'}</dd></div>
+          <div><dt>{w.url ? 'Live site' : 'Status'}</dt><dd>{w.url ? <a href={w.url} target="_blank" rel="noopener">{host} ↗</a> : (w.status || 'In daily use (private system)')}</dd></div>
         </dl>
       </section>
 
@@ -69,6 +69,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
           <div className="browser__bar" aria-hidden="true"><i /><i /><i /><span>{host || `${slug}.app`}</span></div>
           <div className="browser__screen"><Img name={w.img} alt={workAlt(w)} eager /></div>
         </figure>
+        {w.illustration && <p className="case-shot__note">Illustration with sample data. The client’s system and data are private.</p>}
       </section>
 
       {c && (

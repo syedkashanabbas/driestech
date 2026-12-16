@@ -2,6 +2,9 @@ import { notFound } from 'next/navigation';
 import Page from '@/components/Page';
 import { Hero, SectionHead, Accordion, LinkArrow, JsonLd } from '@/components/ui';
 import { getService, getServices, getPosts, fmtDate } from '@/lib/md';
+import AgentDemo from '@/components/AgentDemo';
+import { Img } from '@/components/ui';
+import { WORK, slugify, workAlt } from '@/lib/content';
 import { meta, graph, crumbsLd, faqLd } from '@/lib/seo';
 import { abs } from '@/lib/site';
 
@@ -47,6 +50,30 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
         extra={<div className="hero-links" data-hero-fade=""><LinkArrow href="/contact#project">Get a free quote</LinkArrow><LinkArrow href="/work">See our work</LinkArrow></div>}
         breadcrumb={[{ href: '/services', label: 'Services' }, { href: url, label: s.title }]}
       />
+      {s.slug === 'ai-agents' && (
+        <>
+          <section className="section section--ink" aria-labelledby="demo-title">
+            <SectionHead title={['Watch an', 'AI agent work']} id="demo-title">
+              <p className="lead serif text-volt">Messages arrive in a WhatsApp group. The agent reads each one and fills the price board and the lead list — no one has to scroll.</p>
+            </SectionHead>
+            <AgentDemo />
+          </section>
+          <section className="section" aria-labelledby="aiwork-title">
+            <SectionHead title={['AI agents', 'we have built']} id="aiwork-title">
+              <LinkArrow href="/work" className="text-volt">All case studies</LinkArrow>
+            </SectionHead>
+            <div className="work-grid">
+              {WORK.filter((w) => w.cat.startsWith('AI ')).map((w) => (
+                <a className="work-card" href={`/work/${slugify(w.title)}`} data-reveal="" key={w.title}>
+                  <div className="work-card__media"><Img name={w.img} alt={workAlt(w)} /></div>
+                  <div className="work-card__meta"><h3 className="work-card__title">{w.title}</h3><span className="work-card__cat">{w.cat}</span></div>
+                  <p>{w.desc}</p>
+                </a>
+              ))}
+            </div>
+          </section>
+        </>
+      )}
       <section className="section section--paper">
         <article className="prose pad" dangerouslySetInnerHTML={{ __html: s.html }} />
       </section>

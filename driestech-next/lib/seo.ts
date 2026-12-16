@@ -38,7 +38,7 @@ export const orgLd = {
   sameAs: [SITE.social.linkedin, SITE.social.instagram],
   description: SITE.description,
   contactPoint: [{ '@type': 'ContactPoint', contactType: 'sales', email: SITE.email, telephone: SITE.phone, areaServed: 'PK', availableLanguage: ['English', 'Urdu'] }],
-  knowsAbout: ['Custom software development', 'CRM development', 'ERP systems', 'Web development', 'Mobile app development', 'E-commerce', 'Laravel', 'Flutter', 'React Native', 'MERN stack', 'DevOps', 'IoT', 'AI integration'],
+  knowsAbout: ['Custom software development', 'CRM development', 'ERP systems', 'Web development', 'Mobile app development', 'E-commerce', 'Laravel', 'Flutter', 'React Native', 'MERN stack', 'DevOps', 'IoT', 'AI integration', 'AI agents', 'AI chatbots', 'WhatsApp automation', 'Claude AI'],
 };
 
 export const crumbsLd = (items: { name: string; path: string }[]) => ({

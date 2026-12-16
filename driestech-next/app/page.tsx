@@ -1,32 +1,34 @@
 import Page from '@/components/Page';
 import { Hero, Stack, Rest, SectionHead, LinkArrow, Img, JsonLd } from '@/components/ui';
-import { SERVICES_STACK, CAPS, WORK, PRINCIPLES, CLIENTS, slugify, workAlt } from '@/lib/content';
+import AgentDemo from '@/components/AgentDemo';
+import { SERVICES_STACK, CAPS, WORK, PRINCIPLES, CLIENTS, PROCESS_STEPS, slugify, workAlt } from '@/lib/content';
 import { getPosts, fmtDate } from '@/lib/md';
 import { meta, graph } from '@/lib/seo';
 import { abs } from '@/lib/site';
 
 export const metadata = meta({
-  title: 'Software House in Karachi — Custom Software & Apps | DriesTech',
-  description: 'DriesTech is a software house in Karachi building custom software, CRM and ERP systems, websites, mobile apps and AI automation for SMEs across Pakistan.',
+  title: 'AI Agents & Software House in Karachi | DriesTech',
+  description: 'DriesTech is a software house in Karachi building AI agents and chatbots, custom software, CRM and ERP systems, websites and mobile apps for businesses in Pakistan and abroad.',
   path: '/',
-  keywords: ['software house in Karachi', 'software company in Karachi', 'software house in Pakistan', 'IT company Karachi', 'custom software development Pakistan', 'CRM development Karachi', 'web development company Karachi', 'mobile app development Pakistan'],
+  keywords: ['AI agent developers in Pakistan', 'AI agent development company Karachi', 'AI chatbot development Pakistan', 'WhatsApp AI agent', 'software house in Karachi', 'software company in Karachi', 'software house in Pakistan', 'IT company Karachi', 'custom software development Pakistan', 'CRM development Karachi', 'web development company Karachi', 'mobile app development Pakistan'],
 });
 
 export default function Home() {
-  const posts = getPosts().slice(0, 3);
+  const posts = getPosts().slice(0, 4);
   return (
     <Page page="home">
       <JsonLd data={graph({ '@type': 'WebPage', '@id': abs('/#page'), url: abs('/'), name: 'DriesTech — Software House in Karachi', isPartOf: { '@id': abs('/#website') }, about: { '@id': abs('/#org') } })} />
       <Hero
-        kicker="Software house in Karachi"
+        kicker="AI agents & software · Karachi"
         h1={['Software', 'that moves', 'business']}
-        lead="Custom software, CRMs and apps — scalable, extensible and fully owned by you."
-        note={<p>DriesTech is a software house and IT consulting company in Karachi, Pakistan. For growing SMEs and B2B teams we design and build high-performance systems that automate repetitive work. Every project is delivered milestone by milestone, with continuous code access and strict automated testing. <strong>We are your full-service partner.</strong></p>}
+        lead="AI agents, custom software and apps — scalable, extensible and fully owned by you."
+        note={<p>DriesTech is a software house and IT consulting company in Karachi, Pakistan. For growing SMEs and B2B teams we design and build high-performance systems and AI agents that take repetitive work off your team — on WhatsApp, on the web and inside your own software. Every project is delivered milestone by milestone, with continuous code access and strict automated testing. <strong>We are your full-service partner.</strong></p>}
         extra={
           <>
             <div className="hero-links" data-hero-fade="">
               <LinkArrow href="/contact">Let’s talk</LinkArrow>
               <LinkArrow href="/work">How we’ve helped</LinkArrow>
+              <LinkArrow href="/services/ai-agents">AI agents</LinkArrow>
             </div>
             <div className="hero-mark" aria-hidden="true"><img src="/brand/mark-volt.webp" alt="" width={240} height={231} fetchPriority="high" /></div>
           </>
@@ -37,6 +39,13 @@ export default function Home() {
         <div className="marquee"><div className="marquee__track">{[...CLIENTS, ...CLIENTS].map((c, i) => <span key={i} aria-hidden={i >= CLIENTS.length || undefined}>{c}</span>)}</div></div>
       </section>
       <Stack items={SERVICES_STACK} label="Services" />
+      <section className="section section--ink" aria-labelledby="demo-title">
+        <SectionHead title={['Watch an', 'AI agent work']} id="demo-title">
+          <p className="lead serif text-volt">A WhatsApp group full of offers and requests. Our agent reads every message and builds the price board and lead list on its own.</p>
+          <LinkArrow href="/services/ai-agents" className="text-volt">AI agents & chatbots</LinkArrow>
+        </SectionHead>
+        <AgentDemo />
+      </section>
       <Rest title={['What', 'DriesTech', 'can do', 'for you']} rows={CAPS} id="caps-title" />
       <section className="section section--ink" aria-labelledby="work-title">
         <SectionHead title={['Proof', 'of work']} id="work-title">
@@ -70,6 +79,28 @@ export default function Home() {
           ))}
         </div>
       </section>
+      <section className="section section--volt" aria-labelledby="how-title">
+        <SectionHead title={['How we', 'work']} id="how-title">
+          <p className="note">Six steps, the same on every project. You always know what happens next, what it costs and what you get at the end of it.</p>
+          <LinkArrow href="/process">The full process</LinkArrow>
+        </SectionHead>
+        <ol className="steps-row">
+          {PROCESS_STEPS.map((s, i) => (
+            <li key={s.title} data-reveal=""><span className="steps-row__n">{String(i + 1).padStart(2, '0')}</span><h3>{s.title}</h3><p>{s.body}</p></li>
+          ))}
+        </ol>
+      </section>
+      <section className="section" aria-labelledby="ind-title">
+        <SectionHead title={['Industries', 'we build for']} id="ind-title">
+          <p className="lead serif text-volt">From tour bookings in Madrid to billing for a fibre internet provider in Pakistan.</p>
+          <LinkArrow href="/work" className="text-volt">See the case studies</LinkArrow>
+        </SectionHead>
+        <ul className="industries">
+          {WORK.map((w) => (
+            <li key={w.title} data-reveal=""><a href={`/work/${slugify(w.title)}`} data-wipe={w.title}><span className="industries__cat">{w.cat}</span><span className="industries__who"><b>{w.title}</b>{w.place ? ` · ${w.place}` : ''}</span></a></li>
+          ))}
+        </ul>
+      </section>
       <section className="section section--paper" aria-label="DriesTech in numbers">
         <div className="stats">
           <div className="stat"><b data-count="5" data-suffix="+">5+</b><span>Years of experience</span></div>
@@ -84,17 +115,25 @@ export default function Home() {
             <p className="lead serif text-volt">Practical guides on software, CRMs and apps for growing businesses.</p>
             <LinkArrow href="/blog" className="text-volt">All articles</LinkArrow>
           </SectionHead>
-          <div className="post-grid">
-            {posts.map((p) => (
-              <a className="post-card" href={`/blog/${p.slug}`} key={p.slug} data-reveal="">
+          <div className="post-grid post-grid--home">
+            {posts.map((p, i) => (
+              <a className={`post-card${i === 0 ? ' post-card--featured' : ''}`} href={`/blog/${p.slug}`} key={p.slug} data-reveal="">
                 <div className="post-card__media"><img src={p.cover} alt="" width={1600} height={900} loading="lazy" decoding="async" /></div>
-                <p className="post-card__meta">{fmtDate(p.date)} · {p.readingMinutes} min read</p>
+                <p className="post-card__meta">{fmtDate(p.date)} · {p.readingMinutes} min read{p.tags[0] ? ` · ${p.tags[0]}` : ''}</p>
                 <h3 className="post-card__title">{p.title}</h3>
+                <p className="post-card__desc">{p.description}</p>
               </a>
             ))}
           </div>
         </section>
       )}
+      <section className="lab-band" aria-labelledby="lab-title">
+        <div>
+          <h2 className="display lab-band__title" id="lab-title">From the lab</h2>
+          <p>Small experiments in type, canvas and motion that we build between client projects. Try them with a mouse or a finger.</p>
+        </div>
+        <LinkArrow href="/lab">Open the lab</LinkArrow>
+      </section>
     </Page>
   );
 }

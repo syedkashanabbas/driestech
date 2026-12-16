@@ -21,7 +21,7 @@ faqs:
 
 Every business has work that is the same every day: copying order details between systems, chasing payments, reading documents to extract a few fields, answering the same customer questions. DriesTech offers **AI automation services in Karachi** that take this work off your team's plate, using AI where it helps and plain, reliable automation where it does not.
 
-We are deliberately practical. If a scheduled script solves the problem, we will not sell you a chatbot.
+We are deliberately practical. If a scheduled script solves the problem, we will not sell you a chatbot. When you do need an agent that reads and acts on messages, see [AI Agents & Chatbots](/services/ai-agents).
 
 ## What we automate
 

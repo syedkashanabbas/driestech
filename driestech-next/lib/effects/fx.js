@@ -100,7 +100,7 @@ function heroMark() {
   if (!mark || reduced) return;
   const img = mark.querySelector('img');
   gsap.from(img, { scale: 0.6, rotate: -25, opacity: 0, duration: 1.6, ease: 'expo.out', delay: 0.6 });
-  gsap.to(img, { rotate: 30, yPercent: 25, ease: 'none', scrollTrigger: { trigger: mark.closest('.hero'), start: 'top top', end: 'bottom top', scrub: true } });
+  gsap.to(img, { rotate: 30, yPercent: -30, ease: 'none', scrollTrigger: { trigger: mark.closest('.hero'), start: 'top top', end: 'bottom top', scrub: true } });
   if (!finePointer) return;
   const x = gsap.quickTo(mark, 'x', { duration: 1.2, ease: 'expo.out' });
   const y = gsap.quickTo(mark, 'y', { duration: 1.2, ease: 'expo.out' });
@@ -350,6 +350,64 @@ function hGallery() {
   });
 }
 
+/* ---------- AI agent demo: replay the WhatsApp group message by message ---------- */
+function agentDemo() {
+  $$('[data-agent-demo]').forEach((box) => {
+    const msgs = $$('.agent-demo__msg', box);
+    const rows = $$('[data-row]', box);
+    const leads = $$('[data-lead]', box);
+    const replay = box.querySelector('[data-demo-replay]');
+    if (reduced || !msgs.length) { if (replay) replay.hidden = true; return; }
+    const rs = (n) => 'Rs ' + Number(n).toLocaleString('en-PK');
+    let timers = [];
+    const flash = (el) => { el.classList.remove('is-flash'); void el.offsetWidth; el.classList.add('is-flash'); };
+    const reset = () => {
+      timers.forEach(clearTimeout); timers = [];
+      box.classList.add('is-playing');
+      msgs.forEach((m) => { m.classList.add('is-hidden'); m.classList.remove('is-read'); });
+      rows.forEach((r) => { r.classList.add('is-empty'); r.querySelector('[data-cell="price"]').textContent = '—'; r.querySelector('[data-cell="who"]').textContent = '—'; r.querySelector('[data-cell="n"]').textContent = '0'; });
+      leads.forEach((l) => l.classList.add('is-hidden'));
+    };
+    const best = {};
+    const apply = (m) => {
+      if (m.dataset.kind === 'offer') {
+        const p = m.dataset.product, price = +m.dataset.price;
+        const b = best[p] || (best[p] = { price: Infinity, who: '', n: 0 });
+        b.n += 1;
+        if (price < b.price) { b.price = price; b.who = m.dataset.who; }
+        const row = rows.find((r) => r.dataset.row === p);
+        if (!row) return;
+        row.classList.remove('is-empty');
+        row.querySelector('[data-cell="price"]').textContent = rs(b.price);
+        row.querySelector('[data-cell="who"]').textContent = b.who;
+        row.querySelector('[data-cell="n"]').textContent = String(b.n);
+        flash(row);
+      } else {
+        const l = leads.find((x) => x.dataset.lead === m.dataset.i);
+        if (l) { l.classList.remove('is-hidden'); flash(l); }
+      }
+    };
+    const play = () => {
+      reset();
+      Object.keys(best).forEach((k) => delete best[k]);
+      let t = 400;
+      msgs.forEach((m) => {
+        timers.push(setTimeout(() => m.classList.remove('is-hidden'), t));
+        t += 1000;
+        timers.push(setTimeout(() => { m.classList.add('is-read'); box.classList.add('is-thinking'); apply(m); }, t));
+        timers.push(setTimeout(() => box.classList.remove('is-thinking'), t + 600));
+        t += 700;
+      });
+      timers.push(setTimeout(() => box.classList.remove('is-playing'), t));
+    };
+    replay?.addEventListener('click', play);
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((es) => { if (es[0].isIntersecting) { io.disconnect(); play(); } }, { threshold: 0.35 });
+      io.observe(box);
+    }
+  });
+}
+
 /* ---------- marquee speeds up with scroll velocity ---------- */
 function marquee() {
   const track = document.querySelector('.marquee__track');
@@ -401,6 +459,7 @@ export function initFx() {
   labFold();
   labGlow();
   hGallery();
+  agentDemo();
   marquee();
   prefetch();
 }

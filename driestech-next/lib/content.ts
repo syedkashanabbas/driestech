@@ -13,6 +13,9 @@ export type StackItem = {
 };
 
 export const SERVICES_STACK: StackItem[] = [
+  { id: 'ai-agents', title: ['AI agents', '& chatbots'], role: 'Agents that read, reply and act for your team',
+    body: 'Custom AI agents built on Claude and other leading models, connected to WhatsApp, your website and your own systems. They answer customers, capture leads, and pull prices, orders and contacts out of everyday conversations.',
+    tags: ['Claude AI', 'WhatsApp agents', 'Chatbots', 'Lead capture'], img: 'work-ai-whatsapp', alt: 'AI agent dashboard illustration with sample WhatsApp messages and a price board', href: '/services/ai-agents', cta: 'AI agents' },
   { id: 'web-apps', title: ['Web apps', '& platforms'], role: 'Scalable platforms for digital business processes',
     body: 'Web applications designed around your workflow. B2B portals, SaaS products or internal tools — we digitise your processes so they run faster and with fewer errors.',
     tags: ['Laravel', 'Livewire', 'React', 'Node.js', 'PWA'], img: 'work-01', alt: 'Web application dashboard preview', href: '/services/web-development' },
@@ -34,6 +37,7 @@ export const SERVICES_STACK: StackItem[] = [
 ];
 
 export const CAPS: [string, string, string][] = [
+  ['AI agents & chatbots', 'WhatsApp, web & your systems', 'work-ai-whatsapp'],
   ['Custom software & apps', 'Web, PWA, iOS & Android', 'work-01'],
   ['Single sign-on (SSO)', 'Secure cross-platform login', 'work-02'],
   ['Marketplace dashboards', 'Real-time data & Stripe / PayPal', 'work-03'],
@@ -47,8 +51,10 @@ export const CAPS: [string, string, string][] = [
   ['IT consulting', 'Strategy & architecture', 'work-03'],
 ];
 
-export type Work = { title: string; cat: string; desc: string; img: string; tags: string[]; url?: string; place?: string };
+export type Work = { title: string; cat: string; desc: string; img: string; tags: string[]; url?: string; place?: string; status?: string; illustration?: boolean };
 export const WORK: Work[] = [
+  { title: 'WhatsApp Trading Bot', cat: 'AI agent', desc: 'Custom AI agent for a mobile phone trader — Claude AI reads all of their WhatsApp trading groups and turns the messages into leads, contacts and a live price board by product and vendor.', img: 'work-ai-whatsapp', tags: ['Claude AI', 'WhatsApp', 'Dashboard', 'Lead extraction'], status: 'Private system', illustration: true },
+  { title: 'Company AI Chatbot', cat: 'AI chatbot', desc: 'Custom AI chatbot built for a company — it answers questions in everyday language from the information the company provides.', img: 'work-ai-chatbot', tags: ['AI chatbot', 'LLM', 'Custom build'], status: 'Delivered (private)', illustration: true },
   { title: 'Unspoiled Spain', cat: 'Travel booking', place: 'Madrid, Spain', url: 'https://adventuresinunspoiledspain.com/', desc: 'Booking website for small-group food, wine and wellbeing day trips from Madrid — bookable experiences, prices in five currencies, a journal and Google reviews.', img: 'work-adventuresinunspoiledspain', tags: ['WooCommerce', 'Bookings', 'Multi-currency'] },
   { title: 'ABC Bees', cat: 'E-commerce & courses', place: 'Alberta, Canada', url: 'https://abcbees.ca/', desc: 'Online store and learning hub for a Canadian beekeeping school — paid courses, nucs and queens for sale, waitlists, a guide library and a community forum.', img: 'work-abcbees', tags: ['WooCommerce', 'Courses', 'Elementor'] },
   { title: 'Heckto', cat: 'AI creative studio', place: 'Blackburn, UK', url: 'https://heckto.com/', desc: 'Website for a UK AI-only creative studio — AI websites, custom software, AI commercials and brand visuals — with service pages, a work showcase, a blog, English, Italian and German versions, and WhatsApp and call enquiries.', img: 'work-heckto', tags: ['Multilingual', 'Agency', 'Lead gen'] },
@@ -63,6 +69,25 @@ export const WORK: Work[] = [
 /** Case-study copy for /work/[slug]. Only facts visible on the live sites or given by the client — no invented metrics. */
 export type CaseStudy = { brief: string; challenge: string; built: [string, string][]; mobile?: string };
 export const CASES: Record<string, CaseStudy> = {
+  'whatsapp-trading-bot': {
+    brief: 'A mobile phone trader was in a large number of WhatsApp trading groups, where buy and sell messages never stop. Real buyers and the best prices were getting lost in the scroll.',
+    challenge: 'Nobody can read every group all day, and every trader writes models, variants and prices in their own way. The useful information had to be pulled out automatically and put in one place.',
+    built: [
+      ['All groups, one dashboard', 'Messages from every WhatsApp group the trader is in flow into one dashboard, with Claude AI and WhatsApp connected inside the same application.'],
+      ['Claude reads every message', 'Claude AI works out what each message is — an offer or a buy request — and which product and price it is about.'],
+      ['Leads & contacts', 'Buy requests become leads with the sender’s contact, ready to follow up.'],
+      ['Live price board', 'See what each iPhone or Samsung model is selling for, which vendor is offering it, and who is cheapest right now.'],
+    ],
+  },
+  'company-ai-chatbot': {
+    brief: 'A company wanted an AI chatbot of its own, built around its business instead of a generic plug-in.',
+    challenge: 'The chatbot had to give useful answers in plain language and stay within what the company actually offers.',
+    built: [
+      ['Custom AI chatbot', 'Built for this company’s own use, not an off-the-shelf widget.'],
+      ['Company knowledge', 'Answers come from the information the company provided.'],
+      ['Everyday language', 'Understands questions the way people actually ask them.'],
+    ],
+  },
   'unspoiled-spain': {
     brief: 'A Madrid tour company running small-group food, wine and wellbeing day trips needed a site where visitors could pick an experience and book it directly.',
     challenge: 'Guests arrive from many countries, so prices had to make sense in their own currency, and every trip needed its own page that sells the day before the booking form.',
@@ -124,8 +149,10 @@ export const CASES: Record<string, CaseStudy> = {
 };
 
 /** descriptive alt text for project screenshots */
-export const workAlt = (w: { title: string; cat: string; place?: string; url?: string }) =>
-  w.url
+export const workAlt = (w: { title: string; cat: string; place?: string; url?: string; illustration?: boolean }) =>
+  w.illustration
+    ? `${w.title} — illustration of the ${w.cat} built by DriesTech, with sample data`
+    : w.url
     ? `${w.title} homepage — ${w.cat} website built by DriesTech${w.place ? ` for a client in ${w.place}` : ''}`
     : `${w.title} — ${w.cat} system dashboard built by DriesTech`;
 export const slugify = (t: string) => t.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
@@ -184,6 +211,17 @@ export const PROCESS: [string, string][] = [
 ];
 
 /** Detailed steps for /process (same six stages as PROCESS, with what the client receives at each one). */
+// Sample messages for the live AI-agent demo (not real data — shown with a "sample" label).
+export type DemoMsg = { who: string; text: string; kind: 'offer' | 'lead'; product: string; price?: number };
+export const AGENT_DEMO: DemoMsg[] = [
+  { who: '+92 300 ••• 214', text: 'iPhone 15 Pro Max 256 — 2 pcs ready, 368k', kind: 'offer', product: 'iPhone 15 Pro Max 256GB', price: 368000 },
+  { who: '+92 321 ••• 870', text: 'Need S24 Ultra 12/256 urgent, koi dealer?', kind: 'lead', product: 'Samsung S24 Ultra 256GB' },
+  { who: '+92 333 ••• 052', text: 'S24 Ultra 256 box pack 299k, Saddar pickup', kind: 'offer', product: 'Samsung S24 Ultra 256GB', price: 299000 },
+  { who: '+92 345 ••• 719', text: '15 pro max 256 natural 359k sirf aaj', kind: 'offer', product: 'iPhone 15 Pro Max 256GB', price: 359000 },
+  { who: '+92 302 ••• 338', text: 'Kisi ke paas iPhone 13 128 used hai? budget 140', kind: 'lead', product: 'iPhone 13 128GB' },
+  { who: '+92 311 ••• 905', text: 'Samsung S24 Ultra 256GB — 305k, 3 available', kind: 'offer', product: 'Samsung S24 Ultra 256GB', price: 305000 },
+];
+
 export const PROCESS_STEPS: { title: string; body: string; out: string[] }[] = [
   { title: 'Discovery', body: 'We learn how your business actually runs — who does what, where time is lost and which problems are worth solving first.', out: ['A kick-off call with the people who will build it', 'A map of your current workflow', 'A short list of priorities we agree on'] },
   { title: 'Scope & plan', body: 'Everything is written down before work starts: what we build, in which order, for what price, and the risks we can already see.', out: ['A written scope in plain language', 'Milestones with dates', 'A fixed price or a monthly retainer'] },

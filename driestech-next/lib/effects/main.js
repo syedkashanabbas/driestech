@@ -136,14 +136,20 @@ function intro() {
   if (root.classList.contains('wipe') && loader) {
     try { sessionStorage.removeItem('dt-wipe'); } catch (e) {}
     const to = $('[data-loader-to]', loader);
+    const logo = $$('.loader__logo span', loader);
     if (to) to.textContent = root.getAttribute('data-wipe') || '';
     loader.style.display = 'grid';
+    // keep the logo hidden until the page name has gone (removing .wipe would otherwise show both at once)
+    gsap.set(logo, { opacity: 0, yPercent: 100 });
     root.classList.remove('wipe', 'intro');
     if (reduced) { loader.style.display = 'none'; return tl.add(heroIn()); }
-    tl.to(to, { yPercent: -40, opacity: 0, duration: 0.45, ease: 'expo.in' }, 0.05)
-      .to(loader, { yPercent: -100, rotate: -2.5, transformOrigin: '0% 100%', duration: 0.9, ease: 'expo.inOut' }, 0.15)
-      .add(heroIn(), 0.55)
-      .add(() => { if (to) { to.textContent = ''; gsap.set(to, { clearProps: 'all' }); } gsap.set(loader, { clearProps: 'transform' }); });
+    tl.to(to, { yPercent: -40, opacity: 0, duration: 0.4, ease: 'expo.in' }, 0.15)            // 1. page name leaves
+      .add(() => { if (to) to.textContent = ''; })
+      .to(logo, { opacity: 1, yPercent: 0, duration: 0.55, stagger: 0.08, ease: 'expo.out' })  // 2. then the DriesTech logo
+      .to({}, { duration: 0.25 })
+      .to(loader, { yPercent: -100, rotate: -2.5, transformOrigin: '0% 100%', duration: 0.9, ease: 'expo.inOut' }) // 3. then the page
+      .add(heroIn(), '-=0.45')
+      .add(() => { if (to) gsap.set(to, { clearProps: 'all' }); gsap.set(logo, { clearProps: 'all' }); gsap.set(loader, { clearProps: 'transform' }); });
     return tl;
   }
   if (!loader || reduced || !firstVisit) { loader && (loader.style.display = 'none'); document.documentElement.classList.remove('intro'); return tl.add(heroIn()); }
@@ -228,13 +234,42 @@ function scrollAnimations() {
     if (role) gsap.from(role, { yPercent: 60, opacity: 0, duration: 0.9, ease: 'expo.out', scrollTrigger: { trigger: item, start: 'top 55%' } });
   });
 
-  // "meet the rest" reveal panel
+  // stacking cards: a card sticks and the next one slides over it.
+  // Only cards that fit the screen stick (long cards on phones just scroll), and a card's
+  // text fades away before the next card reaches it, so text is never half covered.
+  $$('.stack').forEach((stack) => {
+    const top = innerWidth <= 820 ? 56 : 0;
+    const room = innerHeight - top;
+    const items = $$('.stack__item', stack);
+    const stick = items.map((it) => it.offsetHeight <= room);
+    items.forEach((it, i) => {
+      if (!stick[i]) return;
+      it.classList.add('is-stick');
+      it.style.setProperty('--stick-top', top + 'px');
+      const next = items[i + 1];
+      if (!next) return;
+      // a little room after each card: it stays put to be read, its text fades out completely,
+      // and only then does the next card slide over an empty card
+      it.classList.add('has-next');
+      gsap.to(it.children, {
+        opacity: 0, scale: 0.94, yPercent: -3, transformOrigin: '50% 0%', ease: 'none',
+        scrollTrigger: { trigger: next, start: 'top 128%', end: 'top 100%', scrub: true },
+      });
+    });
+  });
+
+  // "what we can do" panel: pins and opens like a page; the list only follows once it is fully open
   $$('.rest').forEach((rest) => {
     const panel = $('.reveal__panel', rest);
     const title = $('.reveal__title', rest);
-    gsap.timeline({ scrollTrigger: { trigger: rest, start: 'top bottom', end: 'top 20%', scrub: true } })
-      .fromTo(panel, { clipPath: 'polygon(18% 22%, 82% 16%, 86% 80%, 14% 86%)' }, { clipPath: 'polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)', ease: 'none' })
-      .fromTo(title, { scale: 0.72, rotate: -3 }, { scale: 1, rotate: 0, ease: 'none' }, 0);
+    const pin = $('.rest__sticky', rest);
+    const top = innerWidth <= 820 ? 56 : 0;
+    gsap.set(title, { scale: 0.72, rotate: -3 });
+    gsap.set(panel, { clipPath: 'polygon(18% 22%, 82% 16%, 86% 80%, 14% 86%)' });
+    gsap.timeline({ scrollTrigger: { trigger: pin, start: 'top ' + top + 'px', end: '+=' + Math.round(innerHeight * 0.9), pin: true, scrub: 0.5, anticipatePin: 1, invalidateOnRefresh: true } })
+      .to(panel, { clipPath: 'polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)', ease: 'none' })
+      .to(title, { scale: 1, rotate: 0, ease: 'none' }, 0)
+      .to({}, { duration: 0.25 });
     $$('.roster__row', rest).forEach((row, i) => {
       gsap.from(row, { opacity: 0, y: 20, duration: 0.7, ease: 'expo.out', delay: (i % 6) * 0.03, scrollTrigger: { trigger: row, start: 'top 95%' } });
     });

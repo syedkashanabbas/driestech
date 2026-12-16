@@ -68,6 +68,12 @@ Agle posts ke liye keywords (commercial intent pehle):
 | FBR POS integration guide | Blog (bahut zyada search hota hai, sirf sahi information) |
 | WhatsApp Business API automation for businesses | Blog |
 | how to hire a software house in Pakistan for a startup MVP | Blog |
+| AI agent developers in Pakistan ✅ | Service page /services/ai-agents (likh diya) |
+| AI agents for business Pakistan ✅ | Blog (likh diya) |
+| WhatsApp AI agent / WhatsApp bot for business Pakistan | Blog + case study (WhatsApp Trading Bot ✅) |
+| AI chatbot development company Karachi | Blog + case study (Company AI Chatbot ✅) |
+| AI agent development cost in Pakistan | Blog (sirf sach, ranges client se pooch kar) |
+| Claude AI vs ChatGPT for business automation | Blog |
 
 **Case studies** sab se zyada convert karti hain. Work page ke har project ka alag page banao: problem, solution, tech, screenshots aur client ka asli quote.
 
