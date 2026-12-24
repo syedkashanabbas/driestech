@@ -334,21 +334,36 @@ $$('.acc__btn').forEach((btn) => {
 /* ---------------- contact form ----------------
    1. NEXT_PUBLIC_WEB3FORMS_KEY set  -> sent via Web3Forms (works on Vercel / any host)
    2. otherwise on Netlify            -> Netlify Forms
-   3. neither available               -> opens the visitor's email app with the message filled in */
+   3. neither available               -> opens the visitor's email app with the message filled in
+   In case 3, and when sending fails, WhatsApp and email links with the message filled in are shown,
+   so an enquiry is never lost. */
 $$('form[data-netlify]').forEach((form) => {
   const status = $('.form-status', form);
   const to = form.dataset.email || 'driestech@gmail.com';
-  const mailtoFallback = (data) => {
-    const body = ['name', 'email', 'company', 'type', 'budget', 'timeline', 'message']
-      .map((k) => `${k[0].toUpperCase() + k.slice(1)}: ${data.get(k) || '-'}`).join('\n');
-    location.href = `mailto:${to}?subject=${encodeURIComponent('New project enquiry — ' + (data.get('name') || ''))}&body=${encodeURIComponent(body)}`;
-    status.textContent = 'Your email app has opened with the message — just press send.';
+  const button = $('button[type="submit"]', form);
+  const summary = (data) => ['name', 'email', 'company', 'type', 'budget', 'timeline', 'message']
+    .map((k) => `${k[0].toUpperCase() + k.slice(1)}: ${data.get(k) || '-'}`).join('\n');
+  const mailUrl = (data) => `mailto:${to}?subject=${encodeURIComponent('New project enquiry — ' + (data.get('name') || ''))}&body=${encodeURIComponent(summary(data))}`;
+  const link = (href, text) => {
+    const a = document.createElement('a');
+    a.href = href; a.textContent = text;
+    if (href.startsWith('https:')) { a.target = '_blank'; a.rel = 'noopener'; }
+    return a;
+  };
+  const showLinks = (intro, data) => {
+    const parts = [intro, ' '];
+    if (form.dataset.whatsapp) parts.push(link(`${form.dataset.whatsapp}?text=${encodeURIComponent('New project enquiry\n' + summary(data))}`, 'Send it on WhatsApp'), ' or ');
+    parts.push(link(mailUrl(data), `email ${to}`), '. Your message is already filled in.');
+    status.textContent = '';
+    status.append(...parts);
   };
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
+    if (button.disabled) return; // already sending
     const data = new FormData(form);
     if (data.get('company_url')) { form.reset(); status.textContent = 'Thank you!'; return; } // bot honeypot
     status.textContent = 'Sending…';
+    button.disabled = true;
     try {
       let res;
       if (form.dataset.web3forms) {
@@ -366,13 +381,19 @@ $$('form[data-netlify]').forEach((form) => {
           body: new URLSearchParams(data).toString(),
         });
       } else {
-        return mailtoFallback(data); // no form service configured (e.g. Vercel without a Web3Forms key)
+        // no form service configured (e.g. Vercel without a Web3Forms key)
+        showLinks('If your email app did not open:', data);
+        location.href = mailUrl(data);
+        return;
       }
       if (!res.ok) throw new Error(String(res.status));
+      if (form.dataset.web3forms && !(await res.json()).success) throw new Error('rejected');
       form.reset();
       status.textContent = 'Thank you — we will get back to you within one working day.';
     } catch (err) {
-      status.textContent = `Could not send right now. Please email ${to} or WhatsApp us instead.`;
+      showLinks('Could not send right now.', data);
+    } finally {
+      button.disabled = false;
     }
   });
 });
