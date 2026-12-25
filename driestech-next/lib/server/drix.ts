@@ -13,12 +13,23 @@ const MODELS = (process.env.GEMINI_MODEL ? [process.env.GEMINI_MODEL] : []).conc
 const TOOLS = [{ functionDeclarations: [
   { name: 'show_calendar', description: 'Shows the visitor a calendar with the free meeting times. Use it as soon as they want a meeting or call and have not named an exact free time and contact details.' },
   { name: 'book_meeting', description: 'Books a meeting. Only call it after the visitor gave a name, an email or phone number, and picked one exact free time, all in their own messages.', parameters: { type: 'OBJECT', properties: {
-    starts_at: { type: 'STRING', description: 'One of the free times, copied exactly in ISO format' }, name: { type: 'STRING' }, contact: { type: 'STRING', description: 'Email or phone number' }, topic: { type: 'STRING', description: 'What the meeting is about, one sentence' } }, required: ['starts_at', 'name', 'contact', 'topic'] } },
+    starts_at: { type: 'STRING', description: 'One of the free times as date, time and Pakistan offset, for example 2027-01-08T15:30:00+05:00' }, name: { type: 'STRING' }, contact: { type: 'STRING', description: 'Email or phone number' }, topic: { type: 'STRING', description: 'What the meeting is about, one sentence' } }, required: ['starts_at', 'name', 'contact', 'topic'] } },
   { name: 'save_enquiry', description: 'Saves the visitor as a lead so the team can write back. Only call it when they gave a name and an email or phone number in their own messages and want to be contacted.', parameters: { type: 'OBJECT', properties: {
     name: { type: 'STRING' }, contact: { type: 'STRING' }, need: { type: 'STRING', description: 'What they need, in English, 1-3 sentences' } }, required: ['name', 'contact', 'need'] } },
 ] }];
 
 const pkt = (iso: string) => new Date(iso).toLocaleString('en-GB', { timeZone: 'Asia/Karachi', weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+
+/** All free times, one line per day: "Fri 8 Jan (2027-01-08): 11:00, 11:30". Short, so DRIX can see every day and not only the first few. */
+function byDay(slots: string[]) {
+  const days = new Map<string, string[]>();
+  for (const s of slots) {
+    const d = new Date(s), date = d.toLocaleDateString('en-CA', { timeZone: 'Asia/Karachi' });
+    const day = `${d.toLocaleDateString('en-GB', { timeZone: 'Asia/Karachi', weekday: 'short', day: 'numeric', month: 'short' })} (${date})`;
+    days.set(day, [...(days.get(day) || []), d.toLocaleTimeString('en-GB', { timeZone: 'Asia/Karachi', hour: '2-digit', minute: '2-digit' })]);
+  }
+  return [...days].map(([day, times]) => `${day}: ${times.join(', ')}`).join('\n');
+}
 
 const rules = (page: string, slots: string[], found: string) => `You are DRIX, the AI assistant on the website of DriesTech, a software house in Karachi. You are an AI, and you say so if asked. You are friendly, quick and a little playful, never pushy.
 
@@ -33,7 +44,8 @@ How you answer
 - Never claim something was booked or saved unless the tool said so. A person from the team confirms each meeting on the visitor's WhatsApp, phone or email; the website itself sends no messages.
 
 Now in Karachi: ${pkt(new Date().toISOString())}. The visitor is on the page ${page}.
-Free meeting times (Pakistan time = ISO value): ${slots.length ? slots.slice(0, 60).map((s) => `${pkt(s)} = ${s}`).join('; ') : 'not available right now, offer WhatsApp instead'}
+Every free meeting time, in Pakistan time. A day or time that is not in this list is not free:
+${slots.length ? byDay(slots) : 'none right now, offer WhatsApp instead'}
 
 KNOWLEDGE
 ${overview()}
@@ -90,7 +102,7 @@ export async function ask(history: Turn[], page: string): Promise<Answer> {
         else if (c!.name === 'book_meeting') {
           if (!saidTime) { out.calendar = slots.length > 0; results.push({ functionResponse: { name: c!.name, ...(c!.id ? { id: c!.id } : {}), response: { error: 'NOT booked: the visitor never chose a time. The calendar is on screen now. Answer their problem first, then say they can pick a time if they want a meeting.' } } }); continue; }
           const at = str(a.starts_at, 40);
-          const r: { error?: string; starts_at?: string; minutes?: number } = Number.isNaN(Date.parse(at)) ? { error: 'taken' } : await rpc('web_book', { p: { starts_at: at, name, contact, topic: str(a.topic, 1000), source: 'drix' } });
+          const r: { error?: string; starts_at?: string; minutes?: number } = Number.isNaN(Date.parse(at)) ? { error: 'taken' } : await rpc('web_book', { p: { starts_at: new Date(/(Z|[+-]\d{2}:?\d{2})$/.test(at) ? at : `${at}+05:00`).toISOString(), name, contact, topic: str(a.topic, 1000), source: 'drix' } });
           if (r.error) { out.calendar = true; result = { error: 'That time is not free. The calendar is now on screen, ask them to pick another time.' }; }
           else { out.booked = { starts_at: r.starts_at!, minutes: r.minutes! }; out.calendar = false; (out.alerts ??= []).push({ subject: `New call booked: ${name}`, name, contact, details: { time: pkTime(r.starts_at!), about: str(a.topic, 1000), from: 'DRIX chat' } }); result = { booked: true, when: `${pkt(r.starts_at!)} Pakistan time` }; }
         } else if (c!.name === 'save_enquiry') {

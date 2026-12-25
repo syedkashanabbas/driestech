@@ -168,7 +168,7 @@ export function Chats({ list, meetings, id, setId, remove }: { list: Chat[]; mee
   );
 }
 
-export function SettingsView({ s, update }: { s: Settings; update: Update }) {
+export function SettingsView({ s, update, hours }: { s: Settings; update: Update; hours: boolean }) {
   const hhmm = (n: number) => `${String(Math.floor(n / 60)).padStart(2, '0')}:${String(n % 60).padStart(2, '0')}`;
   const mins = (v: string) => { const [h, m] = v.split(':').map(Number); return h * 60 + m; };
   const [f, setF] = useState({ days: s.days, from: hhmm(s.start_min), to: hhmm(Math.min(s.end_min, 1439)), len: s.slot_min });
@@ -177,7 +177,7 @@ export function SettingsView({ s, update }: { s: Settings; update: Update }) {
   const slots = Math.max(0, Math.floor((mins(f.to) - mins(f.from)) / f.len)) || 0;
   return (
     <>
-      <form className="card set" onSubmit={async (e) => { e.preventDefault(); setBusy('hours'); await update('settings', { days: [...f.days].sort(), start_min: mins(f.from), end_min: mins(f.to), slot_min: f.len }, 'Meeting hours saved'); setBusy(''); }}>
+      {hours && <form className="card set" onSubmit={async (e) => { e.preventDefault(); setBusy('hours'); await update('settings', { days: [...f.days].sort(), start_min: mins(f.from), end_min: mins(f.to), slot_min: f.len }, 'Meeting hours saved'); setBusy(''); }}>
         <div><h2>Meeting hours</h2><p>DRIX only offers times inside these hours. Pakistan time.</p></div>
         <div>
           <fieldset><legend>Days</legend><div className="days">{['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((n, i) => <button type="button" key={n} aria-pressed={f.days.includes(i + 1)} onClick={() => setF({ ...f, days: f.days.includes(i + 1) ? f.days.filter((x) => x !== i + 1) : [...f.days, i + 1] })}>{n}</button>)}</div></fieldset>
@@ -186,10 +186,10 @@ export function SettingsView({ s, update }: { s: Settings; update: Update }) {
           <p>{slots ? `${slots} times a day, ${f.days.length} ${f.days.length === 1 ? 'day' : 'days'} a week.` : 'The end time must be after the start time.'}</p>
           <button className="btn btn--go" disabled={!slots || busy === 'hours'}>{busy === 'hours' ? 'Saving…' : 'Save hours'}</button>
         </div>
-      </form>
-      <form className="card set" onSubmit={async (e) => { e.preventDefault(); const el = e.currentTarget, v = new FormData(el); setBusy('pass'); const r = await update('password', { old: v.get('old'), new: v.get('new') }, 'Password changed'); setBusy(''); setErr(r === 'wrong' ? 'The current password is wrong.' : r === 'short' ? 'Use at least 8 characters.' : r ? 'Could not change it. Please try again.' : ''); if (!r) el.reset(); }}>
-        <div><h2>Password</h2><p>At least 8 characters. A short sentence is easy to remember and hard to guess.</p></div>
-        <div><div className="set__row"><label>Current password<input type="password" name="old" autoComplete="current-password" required /></label><label>New password<input type="password" name="new" minLength={8} autoComplete="new-password" required /></label></div>
+      </form>}
+      <form className="card set" onSubmit={async (e) => { e.preventDefault(); const el = e.currentTarget, v = new FormData(el); setBusy('pass'); const r = await update('password', { old: v.get('old'), new: v.get('new') }, 'Password changed'); setBusy(''); setErr(r === 'wrong' ? 'The current password is wrong.' : r === 'short' ? 'Use at least 10 characters.' : r ? 'Could not change it. Please try again.' : ''); if (!r) el.reset(); }}>
+        <div><h2>Password</h2><p>At least 10 characters. A short sentence is easy to remember and hard to guess.</p></div>
+        <div><div className="set__row"><label>Current password<input type="password" name="old" autoComplete="current-password" required /></label><label>New password<input type="password" name="new" minLength={10} autoComplete="new-password" required /></label></div>
           {err && <p role="alert"><b>{err}</b></p>}<button className="btn btn--go" disabled={busy === 'pass'}>{busy === 'pass' ? 'Changing…' : 'Change password'}</button></div>
       </form>
     </>

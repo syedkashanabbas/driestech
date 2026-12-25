@@ -43,6 +43,10 @@ const P: Record<string, string> = {
   search: 'M10.500 17a6.500 6.500 0 1 0 0-13 6.500 6.500 0 0 0 0 13M20 20l-4.800-4.800', refresh: 'M20 11a8 8 0 1 0-.8 5M20 5v6h-6', sun: 'M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400',
   moon: 'M20 14.500A8 8 0 0 1 9.500 4 8 8 0 1 0 20 14.500', out: 'M10 4H5v16h5M14 8l4 4-4 4M18 12H9.500', close: 'M6 6l12 12M18 6L6 18', left: 'M14.500 5.500L8 12l6.500 6.500', right: 'M9.500 5.500L16 12l-6.500 6.500',
   down: 'M12 4v11M7 11l5 5 5-5M5 20h14', site: 'M13 5h6v6M19 5l-9 9M16 14v5H5V8h5', board: 'M4 5h4.500v14H4zM10 5h4.500v9H10zM16 5h4v6h-4z', list: 'M4 7h16M4 12h16M4 17h16', trash: 'M5 7h14M9.500 7V4.500h5V7M7 7l.8 12.500h8.400L17 7', check: 'M5 12.500l4.500 4.500L19 7.500',
+  plus: 'M12 5v14M5 12h14', bell: 'M6 16.500h12l-1.500-2.500v-4a4.500 4.500 0 0 0-9 0v4zM10 19.500h4', mail: 'M4 6h16v12H4zM4 7.500l8 6 8-6', more: 'M4 7h16M4 12h16M4 17h10',
+  mywork: 'M4 6.500l1.500 1.500L8 5M4 13l1.500 1.500L8 11.500M4 19.500l1.500 1.500L8 18M11 7h9M11 13h9M11 19.500h6', projects: 'M4 6h6l2 2.500h8V19H4z', sprints: 'M19 12a7 7 0 1 1-2-4.900M19.500 4v4h-4M12 8.500V12l2.500 1.500',
+  standups: 'M4 5h16v11h-7l-4 4v-4H4zM8 9h8M8 12h5', time: 'M12 20a8 8 0 1 0 0-16 8 8 0 0 0 0 16M12 7.500V12l3 2', timeoff: 'M12 4v16M4 12a8 8 0 0 1 16 0zM12 20a2.500 2.500 0 0 0 4 0', people: 'M12 11.500a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7M5 20c0-3.500 3-5.500 7-5.500s7 2 7 5.500',
+  docs: 'M6 4h8l4 4v12H6zM14 4v4h4M9 12.500h6M9 16h4', reports: 'M4 20h16M7 16.500v-5M12 16.500V6M17 16.500v-8', roles: 'M12 3.500l7 2.500v5.500c0 4.500-3 7.500-7 9-4-1.500-7-4.500-7-9V6zM9 12l2 2 4-4', activity: 'M3.500 12h4l2.500-7 4 14 2.500-7h4',
 };
 export const Icon = ({ n }: { n: string }) => <svg className="ic" viewBox="0 0 24 24" aria-hidden="true"><path d={P[n]} /></svg>;
 
@@ -124,6 +128,7 @@ export function Skeleton({ view }: { view: string }) {
       {view === 'leads' && <><div className="sk-bar"><S w={300} h={38} r={10} /><S w={180} h={38} r={10} /></div><div className="board">{[3, 2, 2, 1].map((n, i) => <div className="lane" key={i}><S w={90} />{Array.from({ length: n }, (_, j) => <div className="ticket" key={j}><S w="60%" /><S /><S w="75%" /><S w={64} h={20} r={10} /></div>)}</div>)}</div></>}
       {view === 'meetings' && <><div className="sk-bar"><S w={220} h={38} r={10} /></div><div className="card sk-week">{Array.from({ length: 7 }, (_, i) => <div key={i}><S w={44} h={34} r={8} />{i % 3 !== 2 && <S h={56} r={9} />}{i % 2 === 0 && <S h={56} r={9} />}</div>)}</div></>}
       {view === 'chats' && <div className="inbox"><div className="inbox__list"><Rows n={8} /></div><div className="inbox__talk">{[52, 68, 40, 74, 46].map((w, i) => <S key={i} w={`${w}%`} h={i % 2 ? 74 : 42} r={16} c={i % 2 ? '' : 'sk-right'} />)}</div></div>}
+      {view === 'rows' && <div className="grid"><div className="card span8"><S w={110} /><Rows n={7} /></div><div className="card span4"><S w={90} /><S h={64} r={10} /><S h={64} r={10} /><S w={110} h={38} r={10} /></div></div>}
       {view === 'settings' && [0, 1].map((i) => <div className="card set" key={i}><div><S w={130} h={16} /><S w={210} /></div><div><S h={42} r={10} /><S w="70%" h={42} r={10} /><S w={120} h={40} r={10} /></div></div>)}
     </div>
   );
