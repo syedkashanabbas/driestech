@@ -40,6 +40,7 @@ export default function Contact() {
           <div className="field"><label htmlFor="f-time">Timeline</label><select id="f-time" name="timeline">{['ASAP', '1 – 3 months', '3 – 6 months', 'Flexible'].map((o) => <option key={o}>{o}</option>)}</select></div>
           <div className="field field--full"><label htmlFor="f-msg">About the project</label><textarea id="f-msg" name="message" rows={4} placeholder="What should it do, who uses it, what exists today?" required /></div>
           <button className="btn-big" type="submit"><span>Send it</span><span aria-hidden="true">→</span></button>
+          <p className="form-privacy">We use your details only to answer you. <a href="/privacy-policy">Privacy policy</a></p>
           <p className="form-status" role="status" aria-live="polite" />
         </form>
       </section>

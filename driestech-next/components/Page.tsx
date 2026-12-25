@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { Chrome, Footer } from './Chrome';
 import { Cta } from './ui';
+import Drix from './Drix';
 
 export default function Page({ page, children, cta = true }: { page: string; children: ReactNode; cta?: boolean }) {
   return (
@@ -11,6 +12,7 @@ export default function Page({ page, children, cta = true }: { page: string; chi
         {cta && <Cta />}
       </main>
       <Footer />
+      <Drix />
     </>
   );
 }

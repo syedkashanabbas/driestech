@@ -1,7 +1,10 @@
 import Page from '@/components/Page';
-import { Hero, Stack, Rest, SectionHead, LinkArrow, Img, JsonLd } from '@/components/ui';
+import { Hero, Rest, SectionHead, LinkArrow, Img, JsonLd } from '@/components/ui';
 import AgentDemo from '@/components/AgentDemo';
-import { SERVICES_STACK, CAPS, WORK, PRINCIPLES, CLIENTS, PROCESS_STEPS, slugify, workAlt } from '@/lib/content';
+import ServiceStory from '@/components/ServiceStory';
+import BeforeAfter from '@/components/BeforeAfter';
+import ProjectBuilder from '@/components/ProjectBuilder';
+import { CAPS, WORK, PRINCIPLES, CLIENTS, PROCESS_STEPS, slugify, workAlt } from '@/lib/content';
 import { getPosts, fmtDate } from '@/lib/md';
 import { meta, graph } from '@/lib/seo';
 import { abs } from '@/lib/site';
@@ -18,7 +21,14 @@ export default function Home() {
   return (
     <Page page="home">
       <JsonLd data={graph({ '@type': 'WebPage', '@id': abs('/#page'), url: abs('/'), name: 'DriesTech — Software House in Karachi', isPartOf: { '@id': abs('/#website') }, about: { '@id': abs('/#org') } })} />
+      <div className="hero-stage" data-hero-stage="">
       <Hero
+        shape="inbox,apps,globe,robot,logo"
+        chapter={<>
+          <p className="display hero__chapter-title">AI agents that do the busywork</p>
+          <p className="lead serif">They read, reply and act on WhatsApp, on the web and inside your own software.</p>
+          <button type="button" className="ask-drix" data-drix-open="">Talk to DRIX, our robot</button>
+        </>}
         kicker="AI agents & software · Karachi"
         h1={['Software', 'that moves', 'business']}
         lead="AI agents, custom software and apps — scalable, extensible and fully owned by you."
@@ -26,6 +36,7 @@ export default function Home() {
         extra={
           <>
             <div className="hero-links" data-hero-fade="">
+              <LinkArrow href="#build">See your product first</LinkArrow>
               <LinkArrow href="/contact">Let’s talk</LinkArrow>
               <LinkArrow href="/work">How we’ve helped</LinkArrow>
               <LinkArrow href="/services/ai-agents">AI agents</LinkArrow>
@@ -34,17 +45,38 @@ export default function Home() {
           </>
         }
       />
+      <div className="intro3d" aria-hidden="true">
+        <p className="display"><span>Too many messages.</span> <span>Not enough hands.</span></p>
+        <p className="display"><span>We build the software</span> <span>that does the work.</span></p>
+        <p className="display"><span>Made in Karachi,</span> <span>used in 6+ countries.</span></p>
+        <p className="display"><span>With AI agents</span> <span>that never clock out.</span></p>
+        <p className="display"><span>We are DriesTech.</span> <span>You own every line.</span></p>
+        <div className="intro3d__bar"><i /><i /><i /><i /><i /></div>
+        <button type="button" tabIndex={-1} data-skip-intro="">Skip intro</button>
+      </div>
+      </div>
       <section className="marquee-wrap" aria-label="Companies we have worked with">
         <p className="eyebrow pad marquee-label">Companies we have worked with</p>
         <div className="marquee"><div className="marquee__track">{[...CLIENTS, ...CLIENTS].map((c, i) => <span key={i} aria-hidden={i >= CLIENTS.length || undefined}>{c}</span>)}</div></div>
       </section>
-      <Stack items={SERVICES_STACK} label="Services" />
+      {/* near the top on purpose: it is the fastest way to see what we do. Adverts link to /start, the same builder on its own page. */}
+      <section className="section section--volt" id="build" aria-label="See your product before we build it">
+        <ProjectBuilder />
+      </section>
+      <ServiceStory label="Services" />
       <section className="section section--ink" aria-labelledby="demo-title">
         <SectionHead title={['Watch an', 'AI agent work']} id="demo-title">
           <p className="lead serif text-volt">A WhatsApp group full of offers and requests. Our agent reads every message and builds the price board and lead list on its own.</p>
           <LinkArrow href="/services/ai-agents" className="text-volt">AI agents & chatbots</LinkArrow>
         </SectionHead>
         <AgentDemo />
+      </section>
+      <section className="section section--sage" aria-labelledby="ba-title">
+        <SectionHead title={['One day,', 'two ways']} id="ba-title">
+          <p className="lead serif">Drag the handle across a normal working day and see what changes.</p>
+          <button type="button" className="ask-drix ask-drix--dark" data-drix-open="" data-drix-ask="What would you automate first in a small trading business?">Ask DRIX what to fix first</button>
+        </SectionHead>
+        <BeforeAfter />
       </section>
       <Rest title={['What', 'DriesTech', 'can do', 'for you']} rows={CAPS} id="caps-title" />
       <section className="section section--ink" aria-labelledby="work-title">

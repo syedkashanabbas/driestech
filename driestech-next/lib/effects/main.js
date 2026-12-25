@@ -2,6 +2,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
 import { initFx } from './fx.js';
+import { initBlocks, playBlocks, playStory, skipStory, endStory, heroProgress, slotOf, STORY_SECONDS } from './blocks/engine.js';
 
 // tells the inline failsafe in layout.tsx that effects loaded
 document.documentElement.classList.add('fx-ready');
@@ -130,6 +131,37 @@ const loader = $('.loader');
 const firstVisit = document.documentElement.classList.contains('intro');
 try { sessionStorage.setItem('dt-visited', '1'); } catch (e) {}
 
+/* First visit: a 13-second 3D story that says who we are, one shape per sentence. Any click, key or scroll skips it. */
+async function story3d() {
+  const box = $('.intro3d');
+  if (!box || !root.classList.contains('gl') || !root.classList.contains('intro') || root.classList.contains('wipe') || reduced || scrollY > 10 || location.hash) return false;
+  const lines = $$('p', box), bars = $$('.intro3d__bar i', box);
+  const skip = () => skipStory();
+  const events = ['pointerdown', 'keydown', 'wheel', 'touchmove'];
+  let done = false;
+  const finish = () => {
+    if (done) return;
+    done = true;
+    events.forEach((e) => removeEventListener(e, skip));
+    root.classList.remove('intro3d-on');
+    lenis?.start();
+    heroIn();
+  };
+  const ok = await playStory((n) => {
+    if (n < lines.length) { lines.forEach((l, i) => l.classList.toggle('is-on', i === n)); bars.forEach((b, i) => b.classList.toggle('is-on', i <= n)); return; }
+    finish();
+  });
+  if (!ok) return false;
+  setTimeout(() => { if (!done) endStory(); finish(); }, (STORY_SECONDS + 3) * 1000); // whatever happens (scrolled away, graphics lost), the page always opens
+  root.classList.add('intro3d-on');
+  root.classList.remove('intro');
+  lenis?.stop();
+  lines[0].classList.add('is-on'); bars[0]?.classList.add('is-on');
+  events.forEach((e) => addEventListener(e, skip, { passive: true }));
+  gsap.to(loader, { opacity: 0, duration: 0.35, onComplete: () => { loader.style.display = 'none'; loader.style.opacity = ''; } });
+  return true;
+}
+
 function intro() {
   const tl = gsap.timeline({ onComplete: () => loader && (loader.style.display = 'none') });
   // arrived through the page wipe: uncover the new page
@@ -176,6 +208,7 @@ function intro() {
 }
 
 function heroIn() {
+  setTimeout(playBlocks, 150); // the 3D blocks assemble while the headline comes in
   const tl = gsap.timeline();
   const lines = $$('.hero .line-mask > span');
   if (lines.length) tl.from(lines, { yPercent: 105, duration: 1.1, stagger: 0.07, ease: 'expo.out' });
@@ -215,7 +248,7 @@ addEventListener('pageshow', (e) => { if (e.persisted && loader) { loader.style.
 function scrollAnimations() {
   // line-mask headings outside the hero
   $$('.line-mask').forEach((m) => {
-    if (m.closest('.hero') || m.closest('.menu')) return;
+    if (m.closest('.hero, .menu, .story')) return;
     gsap.from(m.firstElementChild, { yPercent: 105, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: m, start: 'top 90%' } });
   });
 
@@ -297,6 +330,46 @@ function scrollAnimations() {
   });
 }
 
+/* ---------------- services: problem -> solution ----------------
+   The section stays on screen while the page scrolls. Scrolling only picks the state (which service, problem or
+   solved); CSS then plays the change in about half a second, so nothing is ever left half-finished. */
+function serviceStory() {
+  $$('[data-story]').forEach((sec) => {
+    if (reduced) return;
+    const items = $$('[data-story-item]', sec), nav = $$('[data-story-go]', sec);
+    const pin = $('.story__pin', sec);
+    // every chip starts somewhere else around the panel
+    items.forEach((it) => $$('li', $('.story__panel', it)).forEach((li, i) => {
+      const [x, y, r] = [[-24, -34, -9], [30, -16, 7], [-34, 4, 5], [22, 22, -6], [-12, 40, 8]][i];
+      li.style.setProperty('--x', x + '%'); li.style.setProperty('--y', y + 'px'); li.style.setProperty('--r', r + 'deg'); li.style.setProperty('--i', i);
+    }));
+    sec.classList.add('is-live', 'is-still'); // is-still: no transitions while the first state is set
+    const step = () => (sec.offsetHeight - innerHeight) / items.length;
+    let was = '';
+    const update = () => {
+      const p = Math.max(0, Math.min(items.length - 0.001, -sec.getBoundingClientRect().top / step()));
+      const i = Math.floor(p), solved = p - i > 0.36;
+      if (was === i + '' + solved) return;
+      was = i + '' + solved;
+      items.forEach((it, k) => {
+        it.classList.toggle('is-past', k < i); it.classList.toggle('is-on', k === i); it.classList.toggle('is-solved', k < i || (k === i && solved));
+        it.inert = k !== i;
+      });
+      nav.forEach((b, k) => { b.classList.toggle('is-done', k < i); b.classList.toggle('is-on', k === i); b.setAttribute('aria-current', k === i ? 'step' : 'false'); });
+      pin.classList.toggle('is-solved', solved);
+    };
+    const go = (i, now) => { const y = sec.getBoundingClientRect().top + scrollY + step() * (i + 0.5); lenis ? lenis.scrollTo(y, { immediate: !!now, duration: 0.9 }) : scrollTo(0, y); };
+    nav.forEach((b, i) => b.addEventListener('click', () => go(i)));
+    addEventListener('scroll', update, { passive: true }); addEventListener('resize', update);
+    update();
+    const at = items.findIndex((it) => '#' + it.id === location.hash); // links such as /services#crm
+    if (at >= 0) setTimeout(() => go(at, true), 120);
+    setTimeout(() => sec.classList.remove('is-still'), at >= 0 ? 500 : 60);
+    // the panel leans towards the mouse
+    if (!isTouch) pin.addEventListener('pointermove', (e) => { pin.style.setProperty('--mx', (e.clientX / innerWidth - 0.5).toFixed(3)); pin.style.setProperty('--my', (e.clientY / innerHeight - 0.5).toFixed(3)); });
+  });
+}
+
 /* ---------------- roster hover image ---------------- */
 function rosterHover() {
   if (isTouch) return;
@@ -332,7 +405,8 @@ $$('.acc__btn').forEach((btn) => {
 });
 
 /* ---------------- contact form ----------------
-   1. NEXT_PUBLIC_WEB3FORMS_KEY set  -> sent via Web3Forms (works on Vercel / any host)
+   Always saved to the dashboard first (/api/lead). Then, or if that fails:
+   1. NEXT_PUBLIC_WEB3FORMS_KEY set  -> also emailed via Web3Forms
    2. otherwise on Netlify            -> Netlify Forms
    3. neither available               -> opens the visitor's email app with the message filled in
    In case 3, and when sending fails, WhatsApp and email links with the message filled in are shown,
@@ -366,6 +440,17 @@ $$('form[data-netlify]').forEach((form) => {
     button.disabled = true;
     try {
       let res;
+      // 1. the site's own dashboard
+      const d = Object.fromEntries(data.entries());
+      const saved = await fetch('/api/lead', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ source: 'form', name: d.name, contact: d.email, company: d.company, message: d.message, type: d.type, budget: d.budget, timeline: d.timeline, page: location.pathname }),
+      }).then((r) => r.ok, () => false);
+      if (saved && !form.dataset.web3forms) {
+        form.reset();
+        status.textContent = 'Thank you — we will get back to you within one working day.';
+        return;
+      }
       if (form.dataset.web3forms) {
         const payload = Object.fromEntries(data.entries());
         delete payload['form-name']; delete payload.company_url;
@@ -373,7 +458,7 @@ $$('form[data-netlify]').forEach((form) => {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
           body: JSON.stringify({ access_key: form.dataset.web3forms, subject: 'New project enquiry from driestech website', from_name: 'DriesTech website', ...payload }),
-        });
+        }).catch((err) => { if (!saved) throw err; });
       } else if (location.hostname.endsWith('.netlify.app') || form.dataset.netlifyForms === '1') {
         res = await fetch('/__forms.html', {
           method: 'POST',
@@ -386,8 +471,10 @@ $$('form[data-netlify]').forEach((form) => {
         location.href = mailUrl(data);
         return;
       }
-      if (!res.ok) throw new Error(String(res.status));
-      if (form.dataset.web3forms && !(await res.json()).success) throw new Error('rejected');
+      if (!saved) { // already in the dashboard: a failed email copy does not matter to the visitor
+        if (!res.ok) throw new Error(String(res.status));
+        if (form.dataset.web3forms && !(await res.json()).success) throw new Error('rejected');
+      }
       form.reset();
       status.textContent = 'Thank you — we will get back to you within one working day.';
     } catch (err) {
@@ -398,16 +485,52 @@ $$('form[data-netlify]').forEach((form) => {
   });
 });
 
+/* ---------------- 3D blocks ----------------
+   Sets html.gl when 3D works. Without it (old browser, no graphics card) the flat artwork stays. */
+function blocks3d() {
+  if (!initBlocks()) return;
+  // home: the headline steps back as the logo bursts, then the second message arrives
+  const stage = $('[data-hero-stage]');
+  if (stage) {
+    const first = $$('.hero__main, .hero__side', stage), chapter = $('.hero__chapter', stage);
+    const show = (el, v, move) => { el.style.opacity = v; el.style.visibility = v < 0.02 ? 'hidden' : 'visible'; el.style.transform = move; };
+    let was = -1;
+    gsap.ticker.add(() => {
+      const p = stage.classList.contains('is-live') ? heroProgress() : 0;
+      if (p === was) return;
+      was = p;
+      const out = Math.min(1, p / 0.35), back = Math.min(1, Math.max(0, (p - 0.6) / 0.4));
+      first.forEach((el) => show(el, 1 - out, out ? `perspective(1000px) translateZ(${-out * 260}px)` : ''));
+      show(chapter, back, `translateY(${(1 - back) * 40}px)`);
+    });
+  }
+  // DRIX reacts to the conversation
+  const drix = $('[data-drix-robot]');
+  if (drix) addEventListener('drix:mood', (e) => {
+    const s = slotOf(drix);
+    if (!s) return;
+    s.wake = 1; s.mood = e.detail; s.mt = 0;
+    if (e.detail !== 'think') { s.beat = 1; s.tap = { x: 0, y: 0, t: 0 }; }
+  });
+  // agent demo: the robot beats each time it reads a message
+  $$('[data-agent-demo]').forEach((box) => {
+    const s = slotOf($('.agent-demo__robot canvas', box));
+    if (s) new MutationObserver(() => { if (box.classList.contains('is-thinking')) { s.beat = 1; s.tap = { x: 0, y: 0, t: 0 }; } }).observe(box, { attributes: true, attributeFilter: ['class'] });
+  });
+}
+
 /* ---------------- boot ---------------- */
 const start = () => {
+  blocks3d();
+  serviceStory(); // sets the section height, so before the scroll triggers are measured
   scrollAnimations();
   rosterHover();
   initFx();
-  intro();
+  story3d().then((played) => played || intro());
   // open a section from the hash (e.g. /contact#careers)
   if (location.hash) {
     const t = document.getElementById(location.hash.slice(1));
-    if (t) setTimeout(() => (lenis ? lenis.scrollTo(t, { offset: 0, immediate: true }) : t.scrollIntoView()), 50);
+    if (t && !t.matches('[data-story-item]')) setTimeout(() => (lenis ? lenis.scrollTo(t, { offset: 0, immediate: true }) : t.scrollIntoView()), 50);
   }
 };
 Promise.race([document.fonts?.ready || Promise.resolve(), new Promise((r) => setTimeout(r, 2200))]).then(start);

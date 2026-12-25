@@ -96,7 +96,7 @@ export function Footer() {
         </div>
         <div className="footer__bottom">
           <p className="footer__copy">
-            Copyright © {year} DriesTech · <a href={`tel:${SITE.phoneHref}`}>{SITE.phone}</a> · <a href="/privacy-policy">Privacy</a> · <a href="/terms">Terms</a> ·{' '}
+            Copyright © {year} DriesTech · <a href={`tel:${SITE.phoneHref}`}>{SITE.phone}</a> · <a href="/privacy-policy">Privacy</a> · <a href="/terms">Terms</a> · <a href="/legal-notice">Legal notice</a> · <a href="/accessibility">Accessibility</a> · <a href="/login" rel="nofollow">Team login</a> ·{' '}
             <button type="button" className="footer__cookies" data-open-consent="">Cookie settings</button>
           </p>
           <div className="footer__hello">

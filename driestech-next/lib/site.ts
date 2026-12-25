@@ -19,6 +19,17 @@ export const SITE = {
   country: 'PK',
   founded: '2025',
   founder: 'Syed Kashan Abbas Naqvi',
+  // Shown on /legal-notice and in the privacy policy. Empty lines stay hidden. Only enter facts that are true today:
+  // Germany expects a full postal address, plus register and VAT numbers if the business has them.
+  legal: {
+    registeredName: '',   // exact name on the registration, if it differs from DriesTech
+    legalForm: '',        // e.g. 'Sole proprietorship' or 'Private limited company'
+    address: '',          // street, area, postcode, Karachi, Pakistan
+    register: '',         // e.g. 'SECP, company no. 0000000'
+    taxNumber: '',        // NTN, or VAT number once registered in the EU, UK or UAE
+    euRepresentative: '', // name and address, once appointed (GDPR Art. 27)
+    ukRepresentative: '',
+  },
   social: {
     linkedin: 'https://pk.linkedin.com/company/driestech',
     instagram: 'https://www.instagram.com/driestech',

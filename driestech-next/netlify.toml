@@ -1,7 +1,6 @@
-# Static export: `npm run build` writes plain HTML/CSS/JS to out/
+# Next.js server build (pages are static, /api and /dashboard need the Next.js runtime)
 [build]
   command = "npm run build"
-  publish = "out"
 
 [build.environment]
   NODE_VERSION = "20"

@@ -44,10 +44,11 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
         ...(s.faqs.length ? [faqLd(s.faqs)] : []),
       )} />
       <Hero
+        shape={s.slug === 'ai-agents' ? 'robot' : undefined}
         h1={split(s.title)}
         lead={s.intro}
         note={<><p>{s.description}</p>{s.tags.length > 0 && <ul className="tags tags--hero">{s.tags.map((t) => <li key={t}>{t}</li>)}</ul>}</>}
-        extra={<div className="hero-links" data-hero-fade=""><LinkArrow href="/contact#project">Get a free quote</LinkArrow><LinkArrow href="/work">See our work</LinkArrow></div>}
+        extra={<div className="hero-links" data-hero-fade="">{s.slug === 'ai-agents' && <button type="button" className="ask-drix" data-drix-open="">Talk to DRIX, our robot</button>}<LinkArrow href="/contact#project">Get a free quote</LinkArrow><LinkArrow href="/work">See our work</LinkArrow></div>}
         breadcrumb={[{ href: '/services', label: 'Services' }, { href: url, label: s.title }]}
       />
       {s.slug === 'ai-agents' && (

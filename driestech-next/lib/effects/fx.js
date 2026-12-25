@@ -97,7 +97,7 @@ function tilt() {
 /* ---------- hero logo: follows pointer + spins with scroll ---------- */
 function heroMark() {
   const mark = document.querySelector('.hero-mark');
-  if (!mark || reduced) return;
+  if (!mark || reduced || document.documentElement.classList.contains('gl')) return; // 3D logo is on
   const img = mark.querySelector('img');
   gsap.from(img, { scale: 0.6, rotate: -25, opacity: 0, duration: 1.6, ease: 'expo.out', delay: 0.6 });
   gsap.to(img, { rotate: 30, yPercent: -30, ease: 'none', scrollTrigger: { trigger: mark.closest('.hero'), start: 'top top', end: 'bottom top', scrub: true } });
@@ -111,64 +111,63 @@ function heroMark() {
   });
 }
 
-/* ---------- hero field: a grid of dots that parts around the pointer ----------
-   Plain 2D canvas (no WebGL) so it runs on old phones. Pauses when off-screen,
-   draws one still frame for reduced-motion users, drifts on its own on touch screens. */
+/* ---------- hero field: a 3D sea of light points that rises under the pointer ----------
+   Plain 2D canvas with its own perspective (no WebGL), so it is there instantly and runs on old phones.
+   Pauses off-screen; reduced-motion users get one still frame. */
 function heroField() {
   $$('[data-hero-field]').forEach((canvas) => {
+    if (document.documentElement.classList.contains('gl') && canvas.closest('.hero--3d')) return; // the 3D blocks take over
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
     const host = canvas.parentElement;
-    let w = 0, h = 0, dpr = 1, pts = [], visible = true;
-    const m = { x: -9999, y: -9999, tx: -9999, ty: -9999, on: false };
+    let w = 0, h = 0, cols = 0, visible = true;
+    const ROWS = 30;
+    const m = { x: 0.7, z: 0.35, tx: 0.7, tz: 0.35, on: false };
     const frame = (t) => {
       ctx.clearRect(0, 0, w, h);
-      m.x += (m.tx - m.x) * 0.12; m.y += (m.ty - m.y) * 0.12;
-      // touch / idle: a slow wandering point so the field still breathes
-      const auto = !m.on;
-      const ax = auto ? w * (0.62 + 0.28 * Math.sin(t * 0.00023)) : m.x;
-      const ay = auto ? h * (0.5 + 0.32 * Math.sin(t * 0.00031 + 1.3)) : m.y;
-      const R = Math.min(260, Math.max(140, w * 0.17));
-      for (const p of pts) {
-        const dx = p.ox - ax, dy = p.oy - ay;
-        const d = Math.sqrt(dx * dx + dy * dy);
-        const f = d < R ? (1 - d / R) : 0;
-        const push = f * f * 34;
-        const tx = p.ox + (d ? (dx / d) * push : 0), ty = p.oy + (d ? (dy / d) * push : 0);
-        p.vx = (p.vx + (tx - p.x) * 0.09) * 0.78; p.vy = (p.vy + (ty - p.y) * 0.09) * 0.78;
-        p.x += p.vx; p.y += p.vy;
-        const glow = f > 0.02;
-        ctx.fillStyle = glow ? 'rgba(201,244,91,' + (0.25 + f * 0.75) + ')' : 'rgba(245,243,236,.2)';
-        const sz = glow ? 1.4 + f * 2.6 : 1.3;
-        ctx.fillRect(p.x - sz / 2, p.y - sz / 2, sz, sz);
+      if (!m.on) { m.tx = 0.62 + 0.26 * Math.sin(t * 0.00031); m.tz = 0.36 + 0.2 * Math.sin(t * 0.00043 + 1); }
+      m.x += (m.tx - m.x) * 0.07; m.z += (m.tz - m.z) * 0.07;
+      const horizon = h * 0.5, floor = h * 1.04, T = t * 0.00075;
+      for (let r = 0; r < ROWS; r++) {
+        const d = 1 - r / (ROWS - 1);                 // 1 far .. 0 near
+        const k = 1 / (1 + d * 4.2);                  // perspective
+        const y0 = horizon + (floor - horizon) * (k - 1 / 5.2) / (1 - 1 / 5.2);
+        const size = 1 + k * 2.6;
+        for (let c = 0; c < cols; c++) {
+          const u = (c / (cols - 1) - 0.5) * 3.4;
+          const x = w / 2 + u * w * k * 0.92;
+          if (x < -6 || x > w + 6) continue;
+          const dx = x / w - m.x, dz = (1 - d) - m.z;
+          const lift = Math.exp(-(dx * dx * 26 + dz * dz * 15));
+          const wave = Math.sin(u * 3.1 + T * 1.7 + d * 5) * 0.5 + Math.sin(u * 1.7 - T * 1.1 + d * 9) * 0.5;
+          const y = y0 - (wave * 0.05 + lift * 0.3) * h * (k * 0.75 + 0.12);
+          const crest = Math.max(0, wave - 0.35) * 0.7 + lift;
+          ctx.fillStyle = crest > 0.06 ? 'rgba(201,244,91,' + Math.min(1, (0.2 + crest) * (0.35 + k)).toFixed(2) + ')' : 'rgba(220,235,211,' + (0.08 + k * 0.3).toFixed(2) + ')';
+          const s = size * (1 + lift * 0.9);
+          ctx.fillRect(x - s / 2, y - s / 2, s, s);
+        }
       }
     };
     const build = () => {
       const r = host.getBoundingClientRect();
-      dpr = Math.min(devicePixelRatio || 1, 1.75);
-      w = r.width; h = r.height;
+      const dpr = Math.min(devicePixelRatio || 1, 1.75);
+      w = r.width; h = r.height; cols = w < 600 ? 44 : 84;
       canvas.width = Math.max(1, w * dpr); canvas.height = Math.max(1, h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const gap = w < 600 ? 26 : 30;
-      pts = [];
-      for (let y = gap / 2; y < h; y += gap) for (let x = gap / 2; x < w; x += gap) pts.push({ x, y, ox: x, oy: y, vx: 0, vy: 0 });
       frame(performance.now());
     };
     if ('ResizeObserver' in window) new ResizeObserver(build).observe(host); else addEventListener('resize', build);
     build();
     if (reduced) return; // one still frame only
     if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => (visible = e.isIntersecting)).observe(host);
-    document.addEventListener('visibilitychange', () => (visible = !document.hidden));
     if (finePointer) {
       host.addEventListener('pointermove', (e) => {
         const r = host.getBoundingClientRect();
-        m.tx = e.clientX - r.left; m.ty = e.clientY - r.top;
-        if (!m.on) { m.x = m.tx; m.y = m.ty; }
-        m.on = true;
+        m.on = true; m.tx = (e.clientX - r.left) / r.width; m.tz = Math.max(0, Math.min(1, ((e.clientY - r.top) / r.height - 0.35) * 1.4));
       });
       host.addEventListener('pointerleave', () => (m.on = false));
     }
-    const loop = (t) => { if (visible) frame(t); requestAnimationFrame(loop); };
+    const loop = (t) => { if (visible && !document.hidden) frame(t); requestAnimationFrame(loop); };
     requestAnimationFrame(loop);
   });
 }
@@ -343,7 +342,17 @@ function hGallery() {
   track.classList.add('is-pinned');
   track.querySelectorAll('img[loading="lazy"]').forEach((img) => { img.loading = 'eager'; });
   const dist = () => Math.max(0, track.scrollWidth - track.clientWidth);
+  // cards stand on a curved wall and turn to face you as they pass
+  const media = $$('.work-card__media', track);
+  gsap.set(media, { transformPerspective: 900 });
+  const curve = () => media.forEach((m) => {
+    const r = m.parentElement.getBoundingClientRect();
+    const d = Math.max(-1.2, Math.min(1.2, (r.left + r.width / 2 - innerWidth / 2) / (innerWidth / 2)));
+    gsap.set(m, { rotationY: -d * 26, z: -Math.abs(d) * 70 });
+  });
+  curve();
   gsap.to(track, {
+    onUpdate: curve,
     x: () => -dist(),
     ease: 'none',
     scrollTrigger: { trigger: section, start: () => (section.offsetHeight > innerHeight ? 'bottom bottom' : 'top top'), end: () => '+=' + dist(), pin: true, scrub: 0.6, invalidateOnRefresh: true, anticipatePin: 1 },

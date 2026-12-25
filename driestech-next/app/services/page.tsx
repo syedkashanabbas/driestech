@@ -1,7 +1,8 @@
 import Page from '@/components/Page';
-import { Hero, Stack, SectionHead, LinkArrow, JsonLd } from '@/components/ui';
-import { SERVICES_STACK, TECH } from '@/lib/content';
+import { Hero, SectionHead, LinkArrow, JsonLd } from '@/components/ui';
+import { TECH } from '@/lib/content';
 import { getServices } from '@/lib/md';
+import ServiceStory from '@/components/ServiceStory';
 import { meta, graph, crumbsLd } from '@/lib/seo';
 import { abs } from '@/lib/site';
 
@@ -25,7 +26,7 @@ export default function Services() {
         note={<p>Custom software, CRM systems, website and full-stack development, e-commerce, automations, DevOps, IoT and IT consulting. One team, one codebase you own, from first workshop to long-term support.</p>}
         breadcrumb={[{ href: '/services', label: 'Services' }]}
       />
-      <Stack items={SERVICES_STACK} label="Core services" />
+      <ServiceStory label="Core services" />
       {services.length > 0 && (
         <section className="section section--paper" aria-labelledby="all-title">
           <SectionHead title={['Every', 'service']} id="all-title">

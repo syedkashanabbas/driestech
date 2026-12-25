@@ -1,4 +1,5 @@
 import { AGENT_DEMO } from '@/lib/content';
+import { Blocks } from './ui';
 
 const rs = (n: number) => 'Rs ' + n.toLocaleString('en-PK');
 
@@ -22,7 +23,7 @@ export default function AgentDemo({ id = 'agent-demo' }: { id?: string }) {
           ))}
         </ol>
       </div>
-      <div className="agent-demo__brain" aria-hidden="true"><span className="agent-demo__pulse" /><span>AI agent reads</span></div>
+      <div className="agent-demo__brain" aria-hidden="true"><div className="agent-demo__robot"><Blocks shapes="robot" mode="free" /></div><span className="agent-demo__pulse" /><span>AI agent reads</span></div>
       <div className="agent-demo__board">
         <h3 className="agent-demo__h">Price board · lowest offer</h3>
         <table className="agent-demo__table">

@@ -1,0 +1,31 @@
+/* Team login */
+body:has(.login) { padding: 0; margin: 0; }
+.login { font-family: var(--f-sans); color: var(--ink); background: #f4f6f3; min-height: 100vh; min-height: 100dvh; }
+.login input { font: inherit; font-size: 16px; color: var(--ink); background: #fff; border: 1px solid #b9c7b6; border-radius: 9px; min-height: 46px; padding: 0 13px; }
+.login :focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.login { display: grid; grid-template-columns: 1.1fr 1fr; }
+.login__art { background: var(--forest); color: var(--paper); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px; padding: 40px; }
+.login__art .drix-face { width: min(52%, 340px); height: auto; }
+.login__art p { font-size: clamp(30px, 3.6vw, 60px); line-height: .95; text-align: center; }
+.login__form { width: min(100%, 420px); margin: auto; padding: 40px 24px; display: flex; flex-direction: column; }
+.login__home { width: 46px; margin-bottom: 38px; }
+.login__home img { width: 46px; height: auto; }
+.login__form h1 { font-size: 52px; line-height: 1; margin-bottom: 28px; }
+.login__form label { font-weight: 600; margin: 0 0 6px; }
+.login__form input { width: 100%; margin-bottom: 18px; }
+.login__pass { position: relative; }
+.login__pass input { padding-right: 70px; }
+.login__pass button { position: absolute; right: 4px; top: 3px; min-height: 40px; padding: 0 12px; color: var(--brand); font-weight: 600; }
+.login__go { background: var(--forest); color: var(--paper); border-radius: 9px; min-height: 50px; font-weight: 600; transition: background-color .2s; }
+.login__go:hover { background: var(--brand); }
+.login__go:disabled { opacity: .6; }
+.login__note { min-height: 24px; margin-top: 14px; font-weight: 500; }
+
+@media (max-width: 900px) {
+  .login { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+  .login__art { flex-direction: row; justify-content: flex-start; padding: 20px 24px; gap: 18px; }
+  .login__art .drix-face { width: 74px; }
+  .login__home { display: none; }
+  .login__form { margin: 0 auto; }
+}
+@media (prefers-reduced-motion: reduce) { .login * { transition: none !important; } }

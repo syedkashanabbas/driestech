@@ -4,6 +4,11 @@ import type { StackItem } from '@/lib/content';
 /* ---------- primitives ---------- */
 export const Zigzag = ({ color }: { color?: string }) => <canvas className="zigzag" data-zigzag="" data-color={color} aria-hidden="true" />;
 
+/** A 3D scene made of blocks (lib/effects/blocks). `shapes`: names from shapes.js; the last one is the resting shape. */
+export const Blocks = ({ shapes, mode = 'free', className = '' }: { shapes: string; mode?: 'hero' | 'free'; className?: string }) => (
+  <canvas className={`blocks ${className}`} data-blocks={shapes} data-mode={mode} aria-hidden="true" />
+);
+
 export function Lines({ lines }: { lines: (string | undefined)[] }) {
   return (
     <>
@@ -56,10 +61,11 @@ export const LinkArrow = ({ href, children, className = '' }: { href: string; ch
 };
 
 /* ---------- sections ---------- */
-export function Hero({ h1, kicker, lead, note, extra, breadcrumb }: { h1: string[]; kicker?: string; lead: ReactNode; note: ReactNode; extra?: ReactNode; breadcrumb?: { href: string; label: string }[] }) {
+export function Hero({ h1, kicker, lead, note, extra, breadcrumb, shape, chapter }: { h1: string[]; shape?: string; chapter?: ReactNode; kicker?: string; lead: ReactNode; note: ReactNode; extra?: ReactNode; breadcrumb?: { href: string; label: string }[] }) {
   return (
-    <section className="hero">
+    <section className={`hero${shape ? ' hero--3d' : ''}`}>
       <canvas className="hero-field" data-hero-field="" aria-hidden="true" />
+      {shape && <Blocks shapes={shape} mode="hero" className="blocks--hero" />}
       <div className="hero__main">
         {breadcrumb && (
           <nav className="crumbs" aria-label="Breadcrumb" data-hero-fade="">
@@ -71,12 +77,15 @@ export function Hero({ h1, kicker, lead, note, extra, breadcrumb }: { h1: string
         )}
         <h1 className="display">{kicker && <span className="hero__kicker" data-hero-fade="">{kicker} </span>}<Lines lines={h1} /></h1>
         <p className="lead serif" data-hero-fade="">{lead}</p>
+        {shape && <div className="hero__anchor hero__anchor--phone" data-blocks-anchor="" aria-hidden="true" />}
         <ArrowDown />
       </div>
       <div className="hero__side">
         <div className="note" data-hero-fade="">{note}</div>
         {extra}
+        {shape && <div className="hero__anchor hero__anchor--side" data-blocks-anchor="" aria-hidden="true" />}
       </div>
+      {chapter && <div className="hero__chapter">{chapter}</div>}
     </section>
   );
 }
