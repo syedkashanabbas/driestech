@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { sendAlert } from '@/lib/alert';
 import { SITE } from '@/lib/site';
 import Booking, { type Booked } from './Booking';
 import './builder.css';
@@ -113,7 +114,10 @@ export default function ProjectBuilder({ title = 'h2' }: { title?: 'h1' | 'h2' }
     setState('busy');
     try {
       const r = await fetch('/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ source: 'builder', name, contact: f.get('contact'), company: brand, message: '', business: B.label, type: N.type, features: adds.join(', '), timeline: when, page: location.pathname, campaign: campaign.current }) });
-      if (r.ok) { setWho(name.split(' ')[0]); moved.current = true; setState('sent'); return; }
+      if (r.ok) {
+        sendAlert({ subject: `New project brief: ${brand || name}`, name, contact: String(f.get('contact')), details: { company: brand, business: B.label, project: N.type, features: adds.join(', '), timeline: when, advert: campaign.current } });
+        setWho(name.split(' ')[0]); moved.current = true; setState('sent'); return;
+      }
       setState(r.status === 422 ? 'contact' : r.status === 429 ? 'limit' : 'fail');
     } catch { setState('fail'); }
   };

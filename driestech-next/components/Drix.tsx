@@ -1,5 +1,6 @@
 'use client';
 import { Fragment, useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
+import { sendAlert, type Alert } from '@/lib/alert';
 import Booking, { calendarUrl, type Booked } from './Booking';
 
 type Msg = { role: 'user' | 'bot'; text: string; calendar?: boolean; booked?: Booked };
@@ -54,6 +55,7 @@ export default function Drix() {
       const r = await fetch('/api/drix', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: id.current, page: location.pathname, messages: next.slice(-14).map(({ role, text: t }) => ({ role, text: t })) }) });
       const d = await r.json();
       if (!d.text) throw new Error();
+      (d.alerts as Alert[] | undefined)?.forEach(sendAlert);
       setMsgs((m) => [...m, { role: 'bot', text: d.text, calendar: d.calendar, booked: d.booked }]);
       mood(d.booked ? 'happy' : 'talk');
     } catch {

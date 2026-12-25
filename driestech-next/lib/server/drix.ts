@@ -1,10 +1,11 @@
 import 'server-only';
+import { pkTime, type Alert } from '@/lib/alert';
 import { rpc } from './db';
 import { reachable, str } from './http';
 import { lookUp, overview } from './knowledge';
 
 export type Turn = { role: 'user' | 'bot'; text: string };
-export type Answer = { text: string; calendar?: boolean; booked?: { starts_at: string; minutes: number } };
+export type Answer = { text: string; calendar?: boolean; booked?: { starts_at: string; minutes: number }; alerts?: Alert[] };
 
 // tried in this order: the free plan is sometimes busy
 const MODELS = (process.env.GEMINI_MODEL ? [process.env.GEMINI_MODEL] : []).concat('gemini-3.5-flash-lite', 'gemini-flash-lite-latest');
@@ -91,9 +92,10 @@ export async function ask(history: Turn[], page: string): Promise<Answer> {
           const at = str(a.starts_at, 40);
           const r: { error?: string; starts_at?: string; minutes?: number } = Number.isNaN(Date.parse(at)) ? { error: 'taken' } : await rpc('web_book', { p: { starts_at: at, name, contact, topic: str(a.topic, 1000), source: 'drix' } });
           if (r.error) { out.calendar = true; result = { error: 'That time is not free. The calendar is now on screen, ask them to pick another time.' }; }
-          else { out.booked = { starts_at: r.starts_at!, minutes: r.minutes! }; out.calendar = false; result = { booked: true, when: `${pkt(r.starts_at!)} Pakistan time` }; }
+          else { out.booked = { starts_at: r.starts_at!, minutes: r.minutes! }; out.calendar = false; (out.alerts ??= []).push({ subject: `New call booked: ${name}`, name, contact, details: { time: pkTime(r.starts_at!), about: str(a.topic, 1000), from: 'DRIX chat' } }); result = { booked: true, when: `${pkt(r.starts_at!)} Pakistan time` }; }
         } else if (c!.name === 'save_enquiry') {
           await rpc('web_lead', { p: { source: 'drix', name, contact, need: str(a.need, 4000), details: { page } } });
+          (out.alerts ??= []).push({ subject: `New enquiry from DRIX: ${name}`, name, contact, details: { need: str(a.need, 4000), page } });
           result = { saved: true };
         } else result = { error: 'unknown tool' };
       } catch (e) { console.error('DRIX tool', c!.name, (e as Error).message); result = { error: 'That did not work. Offer WhatsApp instead.' }; }

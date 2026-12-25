@@ -60,7 +60,7 @@ The site now needs a server, so dragging a folder no longer works. Connect the G
 
 ## 3c. Dashboard
 Open `/login`. **Overview, Leads, Meetings, Chats, Settings.** Change the password and the meeting hours in Settings.
-Meetings and leads do not send an email by themselves; look in the dashboard (it refreshes every 30 seconds).
+Bookings, project briefs and DRIX enquiries are saved in the dashboard (it refreshes every 30 seconds) and also emailed through Web3Forms (`lib/alert.ts`).
 
 ## 4. Show up on Google
 Nothing can force Google to rank a site instantly, but these steps are what makes it findable:

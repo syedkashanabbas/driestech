@@ -54,7 +54,7 @@ export default function Privacy() {
         <li><strong>Vercel</strong> hosts this website.</li>
         <li><strong>Supabase</strong> hosts our database of enquiries, meetings and chats.</li>
         <li><strong>Google</strong> writes the AI answers, as described above, and provides our email.</li>
-        <li><strong>Web3Forms</strong> may deliver the contact form to our inbox.</li>
+        <li><strong>Web3Forms</strong> delivers the contact form, project briefs and call bookings to our inbox.</li>
         <li><strong>WhatsApp (Meta)</strong>, if you choose to write to us there.</li>
         <li>Authorities, where a law that applies to us requires it.</li>
       </ul>

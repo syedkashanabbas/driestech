@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { pkTime, sendAlert } from '@/lib/alert';
 import { SITE } from '@/lib/site';
 
 export type Booked = { starts_at: string; minutes: number };
@@ -58,7 +59,10 @@ export default function Booking({ topic = '', onBooked }: { topic?: string; onBo
     try {
       const r = await fetch('/api/meeting', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ starts_at: at, name, contact: f.get('contact'), topic }) });
       const d = await r.json();
-      if (r.ok) return onBooked(d, name);
+      if (r.ok) {
+        sendAlert({ subject: `New call booked: ${name}`, name, contact: String(f.get('contact')), details: { time: pkTime(d.starts_at), about: topic } });
+        return onBooked(d, name);
+      }
       if (d.error === 'taken') { setNote('Someone just took that time. Please pick another one.'); setAt(''); load(); }
       else setNote(d.error === 'contact' ? 'Enter a full email address or phone number.' : d.error === 'limit' ? 'Too many bookings from here today. Please write to us on WhatsApp.' : 'Could not book right now. Please try again or write to us on WhatsApp.');
     } catch { setNote('No connection. Please try again.'); } finally { setBusy(false); }
