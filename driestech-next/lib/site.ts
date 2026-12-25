@@ -36,7 +36,8 @@ export const SITE = {
   },
   gscVerification: process.env.NEXT_PUBLIC_GSC_VERIFICATION || '',
   // free key from https://web3forms.com: contact-form messages are emailed to you (works on Vercel, no backend)
-  web3formsKey: process.env.NEXT_PUBLIC_WEB3FORMS_KEY || '',
+  // this key is public by design (it is visible in the page), so it is safe here
+  web3formsKey: process.env.NEXT_PUBLIC_WEB3FORMS_KEY || 'ff9d7781-0cf0-47b9-b2ca-84d4f92a577f',
   bingVerification: process.env.NEXT_PUBLIC_BING_VERIFICATION || '',
   adsenseClient: process.env.NEXT_PUBLIC_ADSENSE_CLIENT || '',
   gaId: process.env.NEXT_PUBLIC_GA_ID || '',
