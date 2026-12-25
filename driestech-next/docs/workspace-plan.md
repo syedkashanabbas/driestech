@@ -4,22 +4,23 @@ One private app for the whole company, at `/dashboard`. It works for 1 or 2 peop
 
 ## Pages
 
-| Group | Page | What it is for | Who sees it |
-|---|---|---|---|
-| Work | **My work** | My tasks by due date, today's stand-up, company news, who is off | Everyone |
-| Work | **Projects** | Every project I am in: progress, lead, people, due date | Everyone (own projects) |
-| Work | **Board** | The sprint board: To do, In progress, Review, Done. Drag, filter by person | Everyone (own projects) |
-| Work | **Sprints** | Backlog, sprint planning, start and finish a sprint | Everyone; changing it needs a permission |
-| Team | **Stand-ups** | Done, next, blocked: one short note a day instead of a call | Own team; managers see their people |
-| Team | **Time** | Hours logged on tasks, by week | Own hours; managers see their people |
-| Team | **Time off** | Ask, approve, see who is away | Everyone; approving needs a permission |
-| Team | **People** | Directory, local time, teams, managers, invites | Everyone; changing it needs a permission |
-| Team | **Docs** | How we work, project notes, onboarding | Everyone (project docs: that project) |
-| Business | **Website**, **Leads**, **Meetings**, **Chats** | What the public website brings in | Sales and managers |
-| Admin | **Reports** | Workload, velocity, hours per project | Needs a permission |
-| Admin | **Roles** | What each role may do | Needs a permission |
-| Admin | **Activity** | Who changed what | Needs a permission |
-| Admin | **Settings** | Own profile and password, meeting hours | Everyone; hours need a permission |
+The layout follows the modern issue-tracker pattern: a thin rail for the areas, a side menu, one panel, and a side window to open a work item without leaving the list.
+
+| Area | Page | What it is for |
+|---|---|---|
+| Work | **Home** | My work for the week, stand-up, projects, company news, who is off |
+| Work | **Your work** | Assigned, created and watched items, with a summary |
+| Work | **Inbox** | Notifications: all, unread, mentions, archive |
+| Work | **Drafts**, **Stickies** | Unfinished items (kept in this browser) and private notes |
+| Work | **All work items**, **Analytics** | Across every project the person can see |
+| Project | **Overview**, **Work items** | Progress; list, board, calendar, table and timeline with filters, grouping and bulk changes |
+| Project | **Cycles**, **Modules**, **Views** | Time boxes with a points chart, parts of the product, saved filters |
+| Project | **Pages**, **Intake**, **Settings** | Notes with sub-pages, requests to accept or decline, custom states and limits |
+| Team | **Stand-ups**, **Time**, **Time off**, **People** | As before |
+| Website | **Overview**, **Leads**, **Meetings**, **Chats** | What the public website brings in |
+| Settings | **Profile**, **Roles**, **Activity** | Own account, permissions, history |
+
+Not built yet: AI writing help, live editing by two people at once, customers and releases, initiatives across projects, GitHub and Slack links, import from other tools, email digests, automations, custom fields.
 
 ## Roles
 
@@ -70,6 +71,6 @@ An admin adds a name, username and role and gets a private link, valid for 7 day
 ## Parts
 
 1. **Now:** everything in the page list above.
-2. **Later, when needed:** email or WhatsApp notices to staff (needs a mail service), file uploads on tasks, client logins with their own project view, invoices, GitHub links on tasks, two-step login.
+2. **Later, when needed:** email or WhatsApp notices to staff (needs a mail service), client logins with their own project view, invoices, GitHub links on tasks, two-step login.
 
 Two-step login should come before the team passes about 10 people.

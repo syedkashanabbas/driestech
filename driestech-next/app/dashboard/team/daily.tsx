@@ -1,7 +1,8 @@
 'use client';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Icon, ago, cap, time } from '../parts';
-import { Avatar, NoProject, addDays, awayNow, codeOf, day, daysBetween, hours, localTime, monday, nameOf, online, parseTime, span, today, useWork, type Doc, type Person } from './kit';
+import { Avatar, NoProject, addDays, awayNow, codeOf, day, daysBetween, hours, localTime, monday, nameOf, online, parseTime, span, today, useWork, type Person } from './kit';
+import { Choose, DateField } from './ui';
 
 const KINDS: Record<string, string> = { holiday: 'Holiday', sick: 'Sick', other: 'Other' };
 
@@ -59,14 +60,14 @@ export function Time() {
   return (
     <>
       <div className="bar"><div className="pager"><button type="button" className="btn btn--icon" aria-label="Week before" disabled={daysBetween(from, today()) > 49} onClick={() => setFrom(addDays(from, -7))}><Icon n="left" /></button><button type="button" className="btn btn--icon" aria-label="Week after" disabled={week[6] >= today()} onClick={() => setFrom(addDays(from, 7))}><Icon n="right" /></button></div><h2>{span(from, week[6])}</h2>
-        {folk.length > 1 && <select className="pick" aria-label="Person" value={who} onChange={(e) => setWho(+e.target.value)}>{folk.map((p) => <option key={p.id} value={p.id}>{p.id === me.id ? 'My hours' : p.name}</option>)}</select>}<p className="dim">{hours(sum(mine))} this week</p></div>
+        {folk.length > 1 && <Choose cls="w-choose--tight" label="Person" value={who} onChange={(v) => setWho(Number(v))} opts={folk.map((p) => ({ v: p.id, n: p.id === me.id ? 'My hours' : p.name, i: <Avatar id={p.id} /> }))} />}<p className="dim">{hours(sum(mine))} this week</p></div>
       {who === me.id && (can.length ? <form className="card log" onSubmit={async (e) => { e.preventDefault(); const el = e.currentTarget, f = new FormData(el), m = parseTime(spent); if (!m) return; const r = await run('time-add', { task_id: Number(f.get('task')), day: f.get('day'), minutes: m, note: f.get('note') }, 'Time added'); if (!r.error) { setSpent(''); (el.elements.namedItem('note') as HTMLInputElement).value = ''; } }}>
-        <label>Task<select name="task" required>{can.map((x) => <option key={x.id} value={x.id}>{codeOf(t, x)} {x.title}</option>)}</select></label><label>Day<input type="date" name="day" required defaultValue={today()} max={today()} min={addDays(today(), -59)} /></label>
+        <label>Work item<Choose name="task" label="Work item" defaultValue={can[0].id} opts={can.map((x) => ({ v: x.id, n: `${codeOf(t, x)} ${x.title}` }))} /></label><label>Day<DateField name="day" label="Day" defaultValue={today()} min={addDays(today(), -59)} /></label>
         <label>Time<input value={spent} onChange={(e) => setSpent(e.target.value)} placeholder="1h 30m" required /></label><label>Note<input name="note" maxLength={300} /></label><button className="btn btn--go" disabled={!parseTime(spent)}>Add time</button></form> : !t.projects.length && <NoProject />)}
-      <div className="card card--flush sheet"><table><thead><tr><th>Task</th>{week.map((d) => <th key={d} className={d === today() ? 'is-today' : ''}>{day(d, { weekday: 'short' })}<small>{day(d, { day: 'numeric' })}</small></th>)}<th>Total</th></tr></thead>
+      <div className="card card--flush sheet"><table><thead><tr><th>Work item</th>{week.map((d) => <th key={d} className={d === today() ? 'is-today' : ''}>{day(d, { weekday: 'short' })}<small>{day(d, { day: 'numeric' })}</small></th>)}<th>Total</th></tr></thead>
         <tbody>{tasks.map(([id, n]) => <tr key={id}><th dir="auto"><button type="button" onClick={() => w.open({ kind: 'task', id })}>{n}</button></th>{week.map((d) => { const c = mine.filter((l) => l.task_id === id && l.day === d); return <td key={d} title={c.map((l) => l.note).filter(Boolean).join(', ') || undefined}>{c.length ? hours(sum(c)) : ''}</td>; })}<td><b>{hours(sum(mine.filter((l) => l.task_id === id)))}</b></td></tr>)}
           {!tasks.length && <tr><td colSpan={9} className="sheet__none">No hours this week.</td></tr>}</tbody>
-        {tasks.length > 0 && <tfoot><tr><th>All tasks</th>{week.map((d) => <td key={d}>{hours(sum(mine.filter((l) => l.day === d)))}</td>)}<td><b>{hours(sum(mine))}</b></td></tr></tfoot>}</table></div>
+        {tasks.length > 0 && <tfoot><tr><th>All work</th>{week.map((d) => <td key={d}>{hours(sum(mine.filter((l) => l.day === d)))}</td>)}<td><b>{hours(sum(mine))}</b></td></tr></tfoot>}</table></div>
       {folk.length > 1 && <section className="card card--flush sheet sheet--team"><header><h2>Everyone this week</h2><span>{hours(sum(logs))}</span></header><table><tbody>{folk.map((p) => { const l = logs.filter((x) => x.user_id === p.id); return <tr key={p.id}><th><button type="button" onClick={() => setWho(p.id)}><Avatar id={p.id} />{p.name}</button></th>{week.map((d) => <td key={d}>{l.some((x) => x.day === d) ? hours(sum(l.filter((x) => x.day === d))) : ''}</td>)}<td><b>{hours(sum(l))}</b></td></tr>; })}</tbody></table></section>}
     </>
   );
@@ -75,6 +76,7 @@ export function Time() {
 export function TimeOff() {
   const { t, me, run, ask } = useWork();
   const [busy, setBusy] = useState(false);
+  const [d, setD] = useState({ a: '', b: '' });
   const from = monday(today()), days = Array.from({ length: 42 }, (_, i) => addDays(from, i)), end = days[41];
   const shown = t.leave.filter((l) => l.status !== 'refused' && l.ends >= from && l.starts <= end), folk = [...new Set([me.id, ...shown.map((l) => l.user_id)])];
   const wait = t.leave.filter((l) => l.status === 'asked' && l.mine_to_decide), mine = t.leave.filter((l) => l.user_id === me.id);
@@ -87,9 +89,9 @@ export function TimeOff() {
             {folk.map((id) => <div className="plan__row" key={id}><span><Avatar id={id} />{nameOf(t, id).split(' ')[0]}</span>{days.map((d, i) => { const l = shown.find((x) => x.user_id === id && x.starts <= d && x.ends >= d); return <i key={d} className={`${l ? (l.status === 'approved' ? 's0' : 'key--ask') : i % 7 > 4 ? 'is-off' : ''}${d === today() ? ' is-today' : ''}`} title={l ? `${nameOf(t, id)}: ${span(l.starts, l.ends)}, ${l.status}` : undefined} />; })}</div>)}</div></div></section>
       </div>
       <div className="pile span4">
-        <section className="card"><header><h2>Ask for time off</h2></header><form className="fields" onSubmit={async (e) => { e.preventDefault(); const el = e.currentTarget, f = new FormData(el); setBusy(true); const r = await run('leave-ask', { starts: f.get('starts'), ends: f.get('ends'), kind: f.get('kind'), note: f.get('note') }, 'Request sent'); setBusy(false); if (!r.error) el.reset(); }}>
-          <div className="form__row"><label>First day<input type="date" name="starts" required onChange={(e) => { const b = e.currentTarget.form!.elements.namedItem('ends') as HTMLInputElement; b.min = e.target.value; if (!b.value || b.value < e.target.value) b.value = e.target.value; }} /></label><label>Last day<input type="date" name="ends" required /></label></div>
-          <label>Reason<select name="kind">{Object.entries(KINDS).map(([k, n]) => <option key={k} value={k}>{n}</option>)}</select></label><label>Note<input name="note" maxLength={500} /><small>Only you and the person who approves it can read this.</small></label><button className="btn btn--go" disabled={busy}>{busy ? 'Sending…' : 'Send request'}</button></form></section>
+        <section className="card"><header><h2>Ask for time off</h2></header><form className="fields" onSubmit={async (e) => { e.preventDefault(); const el = e.currentTarget, f = new FormData(el); setBusy(true); const r = await run('leave-ask', { starts: d.a, ends: d.b, kind: f.get('kind'), note: f.get('note') }, 'Request sent'); setBusy(false); if (!r.error) { el.reset(); setD({ a: '', b: '' }); } }}>
+          <div className="form__row"><label>First day<DateField label="First day" value={d.a} onChange={(a) => setD({ a, b: d.b < a ? a : d.b })} /></label><label>Last day<DateField label="Last day" value={d.b} min={d.a} onChange={(b) => setD({ ...d, b })} /></label></div>
+          <label>Reason<Choose name="kind" label="Reason" defaultValue="holiday" opts={Object.entries(KINDS).map(([v, n]) => ({ v, n }))} /></label><label>Note<input name="note" maxLength={500} /><small>Only you and the person who approves it can read this.</small></label><button className="btn btn--go" disabled={busy || !d.a || !d.b}>{busy ? 'Sending…' : 'Send request'}</button></form></section>
         <section className="card"><header><h2>Your requests</h2></header>{mine.length ? <ul className="rows">{mine.map((l) => <li className="row" key={l.id}><div className="row__main"><b>{span(l.starts, l.ends)}</b><small>{KINDS[l.kind || 'other']}</small></div><span className={`pill${l.status === 'approved' ? ' pill--done' : l.status === 'asked' ? ' pill--new' : ''}`}>{cap(l.status)}</span>{(l.status !== 'approved' || l.starts > today()) && <button type="button" className="btn btn--icon btn--quiet" aria-label="Remove this request" onClick={() => ask({ title: 'Remove this request?', text: span(l.starts, l.ends), yes: 'Remove', run: () => run('leave-delete', { id: l.id }, 'Request removed') })}><Icon n="trash" /></button>}</li>)}</ul> : <p className="dim">You have not asked for any time off.</p>}</section>
       </div>
     </div>
@@ -113,46 +115,5 @@ export function People() {
           return <li key={p.id}>{edit ? <button type="button" onClick={() => open({ kind: 'person', id: p.id })}>{body}</button> : <div>{body}</div>}{p.email && p.id !== me.id && <a className="btn btn--icon btn--quiet" href={`mailto:${p.email}`} aria-label={`Email ${p.name}`}><Icon n="mail" /></a>}</li>; })}{!g.l.length && <li><p className="dim">Nobody in this team yet.</p></li>}</ul></section>)}
       {!groups.length && <div className="card"><div className="empty"><b>Nobody found</b><p>Try another name.</p></div></div>}
     </>
-  );
-}
-
-/** Plain text with "# heading", "- list" and links. Built from elements, never from HTML. */
-function Text({ body }: { body: string }) {
-  const link = (s: string) => s.split(/(https?:\/\/[^\s<>()]+)/).map((x, i) => (i % 2 ? <a key={i} href={x} target="_blank" rel="noopener noreferrer">{x}</a> : x));
-  const out: React.ReactNode[] = []; let list: string[] = [];
-  const flush = () => { if (list.length) out.push(<ul key={`u${out.length}`}>{list.map((x, i) => <li key={i}>{link(x)}</li>)}</ul>); list = []; };
-  for (const l of body.split('\n')) {
-    const m = l.match(/^\s*[-*]\s+(.*)/); if (m) { list.push(m[1]); continue; }
-    flush(); const h = l.match(/^#{1,3}\s+(.*)/);
-    if (h) out.push(<h3 key={out.length}>{h[1]}</h3>); else if (l.trim()) out.push(<p key={out.length}>{link(l)}</p>);
-  }
-  flush(); return <div className="doc__text" dir="auto">{out}</div>;
-}
-
-export function Docs() {
-  const { t, can, run, ask } = useWork();
-  const [id, setId] = useState(0); // -1: a new page
-  const [d, setD] = useState<(Doc & { body: string }) | null>(null);
-  const [edit, setEdit] = useState(false);
-  const [err, setErr] = useState('');
-  const load = async (n: number) => { setErr(''); const r = await fetch(`/api/team?kind=doc&id=${n}`, { cache: 'no-store' }).then((x) => x.json()).catch(() => ({ error: 'No connection.' })); if (r.error) setErr(r.error === 'unavailable' ? 'Could not load this page.' : r.error); else setD(r); };
-  useEffect(() => { setD(null); if (id > 0) load(id); }, [id]);
-  const open = (n: number) => { setEdit(n < 0); setId(n); }, groups = [{ n: 'Company', l: t.docs.filter((x) => !x.project_id) }, ...t.projects.map((p) => ({ n: p.name, l: t.docs.filter((x) => x.project_id === p.id) }))].filter((g) => g.l.length);
-  return (
-    <div className={`inbox docs${id ? ' is-open' : ''}`}>
-      <div className="inbox__list">{can('docs.edit') && <button type="button" className="btn docs__new" onClick={() => open(-1)}><Icon n="plus" />New page</button>}
-        {groups.map((g) => <div key={g.n}><h3>{g.n}</h3>{g.l.map((x) => <button type="button" key={x.id} aria-pressed={id === x.id} onClick={() => open(x.id)}><b dir="auto">{x.title}</b><small>{nameOf(t, x.updated_by)}, {ago(x.updated_at)}</small></button>)}</div>)}
-        {!groups.length && <p className="dim">No pages yet. Good first ones: how we work, how to join a call, who to ask for what.</p>}</div>
-      <div className="inbox__talk docs__page">
-        {!id ? <div className="empty"><b>Write it once</b><p>What people ask twice belongs here, so nobody has to wait for an answer in another time zone.</p></div>
-          : edit ? <form className="docs__form" key={`${id}${d?.updated_at}`} onSubmit={async (e) => { e.preventDefault(); const f = new FormData(e.currentTarget); const r = await run('doc-save', { ...(id > 0 ? { id, was: d?.updated_at } : {}), title: f.get('title'), body: f.get('body'), project_id: f.get('project') ? Number(f.get('project')) : null }, 'Page saved'); if (r.error) setErr(r.error); else { setEdit(false); if (id > 0) load(id); else if (r.id) setId(r.id); } }}>
-            <input name="title" required maxLength={160} defaultValue={d?.title || ''} placeholder="Title" aria-label="Title" autoFocus />
-            <select name="project" aria-label="Who can read it" defaultValue={d?.project_id || ''}><option value="">Everyone in the company</option>{t.projects.map((p) => <option key={p.id} value={p.id}>Only {p.name}</option>)}</select>
-            <textarea name="body" maxLength={30000} defaultValue={d?.body || ''} placeholder={'# A heading\n- A list item\nLinks work by themselves.'} aria-label="Text" />
-            {err && <p role="alert" className="form__err">{err}</p>}<div className="acts"><button className="btn btn--go">Save page</button><button type="button" className="btn" onClick={() => { setErr(''); setEdit(false); if (id < 0) setId(0); }}>Cancel</button></div></form>
-            : <><header><button type="button" className="btn btn--icon inbox__back" aria-label="Back to all pages" onClick={() => setId(0)}><Icon n="left" /></button><p><b dir="auto">{d?.title || ''}</b>{d && <small>Changed by {nameOf(t, d.updated_by)}, {ago(d.updated_at)}</small>}</p>{d && can('docs.edit') && <><button type="button" className="btn" onClick={() => setEdit(true)}>Edit</button><button type="button" className="btn btn--icon btn--quiet" aria-label="Delete this page" onClick={() => ask({ title: `Delete ${d.title}?`, text: 'The page is gone for good.', yes: 'Delete page', run: async () => { const r = await run('doc-delete', { id }, 'Page deleted'); if (!r.error) setId(0); } })}><Icon n="trash" /></button></>}</header>
-              {err ? <p role="alert" className="form__err">{err}</p> : d ? <Text body={d.body || 'This page is empty.'} /> : <div className="task__wait" role="status" aria-label="Loading"><i className="sk" style={{ height: 14, width: '70%', borderRadius: 6 }} /><i className="sk" style={{ height: 14, width: '55%', borderRadius: 6 }} /></div>}</>}
-      </div>
-    </div>
   );
 }

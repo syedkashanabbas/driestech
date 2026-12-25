@@ -4,6 +4,7 @@ import { token } from '@/lib/server/http';
 import Dashboard from './Dashboard';
 import './dashboard.css';
 import './team/team.css';
+import './team/work.css';
 
 export const metadata: Metadata = { title: 'Dashboard', robots: { index: false, follow: false } };
 
